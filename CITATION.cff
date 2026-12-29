@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: If you use this work, please cite the paper.
+title: "How Does AI Behave When It Checks Another AI's Answer? A Study of Blind Agreement and Review"
+type: dataset
+authors:
+  - family-names: Avdimetaj
+    given-names: Agon
+    affiliation: TMLS AI Research
+date-released: 2026-12-29

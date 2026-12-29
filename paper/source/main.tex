@@ -1,0 +1,1202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=2.82cm,vmargin=2.60cm,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15\input{glyphtounicode}\pdfgentounicode=1\fi
+\usepackage{microtype,amsmath,amssymb,booktabs,array,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem,titlesec,placeins,textcomp}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt,justification=justified,singlelinecheck=false}
+\definecolor{navy}{HTML}{234D84}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark,xurl}
+\Urlmuskip=0mu\relax
+\hypersetup{pdftitle={How Does AI Behave When It Checks Another AI's Answer? A Study of Blind Agreement and Review},pdfauthor={Agon Avdimetaj},pdfsubject={Preprint. A paired study of candidate acceptance and error correction on 216 single-turn tasks},pdfkeywords={language model evaluation, selective prediction, verification, test-time inference}}
+\setlength{\parskip}{1.1pt plus .25pt}
+\setlength{\parindent}{1.2em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.87}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.72}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{.75em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{.7em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{7pt}{.55em}
+\frenchspacing
+\emergencystretch=1.5em
+\widowpenalty=10000
+\clubpenalty=10000
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{1.05\floatsep}
+\setlength{\@fpbot}{0pt plus 1fil}
+\renewcommand{\@maketitle}{%
+  \noindent\begin{minipage}{\linewidth}
+  \centering
+  {\fontsize{19}{24}\selectfont\bfseries How Does AI Behave When It Checks\\Another AI's Answer?\par}
+  \vspace{4pt}
+  {\large A Study of Blind Agreement and Review\par}
+  \vspace{9pt}
+  {\large\@author\par}
+  \vspace{4pt}
+  {\small\textit{Contributors:} Ron Mujaj, Dorjan Berishaj, Ardit Avdimetaj, Rinor Hatashi\par}
+  \vspace{3pt}
+  {\small\@date\par}
+  \end{minipage}\par\vspace{9pt}}
+\makeatother
+\renewenvironment{abstract}{\par\begingroup\small
+\centerline{\normalsize\bfseries Abstract}\vspace{5pt}
+\begin{list}{}{\setlength{\leftmargin}{1.75em}\setlength{\rightmargin}{1.75em}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{3.5pt}}\item\relax}{\end{list}\endgroup\par}
+\title{How Does AI Behave When It Checks Another AI's Answer? A Study of Blind Agreement and Review}
+\author{Agon Avdimetaj\\{\normalsize TMLS AI Research}}
+\date{Preprint\enspace$\cdot$\enspace 29 December 2026}
+\begin{document}
+\pdfbookmark[1]{How Does AI Behave When It Checks Another AI's Answer? A Study of Blind Agreement and Review}{title}
+\maketitle
+\begin{abstract}
+When should a harness accept a language model's answer? We compared two checks of the same candidate. A blind solve sees the task alone. Review adds the candidate and a one-line summary. Both require exact agreement. Three Claude models attempted 216 integer tasks chosen to elicit errors. At the lowest effort setting, same-model blind agreement accepted 59\% of candidates versus 70\% for review. A blind match raised the odds of correctness more than a review match. Across same-model and other-model checks, the prespecified ratio of positive likelihood ratios was 1.59 [1.21, 2.35], ranging from 0.79 to 1.95 by task size. Retrospectively, review mismatches indicated error more strongly (same-model negative likelihood ratios 0.11 versus 0.21). The ratio for matches fell to 1.38 after stratifying by size and 1.19 [0.87, 1.56] by family and size. Adding the summary weakened the update from matching. At 59\% coverage, ranking by checker confidence gave 7.6\% risk for each rule. The difference was below 0.01 percentage points (95\% interval $-2.70$ to 2.77), allowing a gap of a third of that risk. Retrospectively, one higher-effort solve was cheaper and more accurate than two low-effort solves with adjudication in two of three models.
+\end{abstract}
+\section{Introduction}\label{sec:intro}
+When two calls return the same answer, how much should a system trust it? A harness is the software that decides whether to accept a candidate, withhold it or spend another call on a replacement. A blind solve starts again from the task. A review can catch an error in the candidate, but can also repeat it. We ask what a match and a mismatch tell the harness, and what happens when it must return an answer.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={The blind solve sees only the task. Review sees the task, S1 candidate and summary. Both require a match to accept. On a blind disagreement the harness can adjudicate or request a third blind solve. Among 648 same-model candidates the groups accepted by both, blind alone, review alone and neither contained 13 of 345, 16 of 38, 44 of 110 and 142 of 155 errors, respectively.}]{figures/overview.pdf}
+\caption{\textbf{Review accepted 44 more correct answers and 28 more errors.} Of the two checks, only review sees S1 and its summary. On disagreement, an adjudicator or a third blind solve can resolve the case. Each of the 648 same-model comparisons belongs to one of four groups. The groups accepted by only one rule had similar error rates (42\% and 40\%). Bars for uncertainty show retrospective 95\% paired percentile intervals.}
+\label{fig:overview}
+\end{figure}
+
+Three models used the same client without tools on 216 single-turn tasks with unique integer answers. For each candidate, we varied what the checker saw and whether it was the same model or another model from the same vendor (Figure~\ref{fig:overview}).
+
+\begin{enumerate}[leftmargin=1.65em,itemsep=3pt,topsep=5pt]
+\item \textbf{Accepting the candidate.} At the lowest effort setting, blind agreement was stricter. A match gave a larger update toward correctness under blind agreement (prespecified). A mismatch gave a larger update toward error under review (retrospective).
+\item \textbf{Choosing how many to accept.} In retrospective comparisons, the gap in error rates depended on task size, the number accepted and the ranking of matches. The rules had similar estimated risk at one common coverage, with considerable uncertainty.
+\item \textbf{Returning an answer.} On disagreements, an adjudicator that could propose a new answer outperformed a prespecified third-solve tie-break. Retrospectively, one higher-effort solve cost less in all three models and returned more correct answers in two.
+\end{enumerate}
+
+Blind agreement uses two samples as a consistency check. Review uses a language model as a verifier. Earlier work has compared returned answers, measured repeated errors and separated abstention from correction \citep{singhi2025solve,zhang2026review,ning2026revision,sethi2026consistency}. Our paired design measures both outcomes of a check on a common odds scale, then asks how much of the difference survives at equal coverage. It also separates accepting a candidate from returning a replacement.
+\section{What a match and a mismatch tell us}\label{sec:model}
+Let $p$ be the probability that the candidate is incorrect and $c=1-p$. Write
+\[
+ \alpha=\Pr(\text{match}\mid\text{correct}),\qquad
+ \rho=\Pr(\text{match}\mid\text{incorrect}).
+\]
+With an exact-match rule, $\rho$ measures how often a checker repeats a specific error. Coverage is the fraction accepted. False completion is the fraction of all candidates accepted in error. Selective risk is the error rate among accepted candidates \citep{elyaniv2010foundations,geifman2017selective}. Only the last quantity conditions on acceptance.
+\begin{equation}
+ \Pr(\text{accept})=c\alpha+p\rho,\quad
+ \Pr(\text{false completion})=p\rho,\quad
+ \text{risk}=\frac{p\rho}{c\alpha+p\rho}.
+ \label{eq:fc}
+\end{equation}
+For example, 29 incorrect blind matches account for 4.5\% of all 648 candidates and 7.6\% of the 383 accepted candidates.
+
+Bayes' rule multiplies the prior odds of correctness $c/p$ by a diagnostic likelihood ratio for each outcome \citep{deeks2004diagnostic,simel1991likelihood},
+\begin{equation}
+  \mathrm{LR}^{+}=\frac{\alpha}{\rho}\quad\text{for a match},\qquad
+  \mathrm{LR}^{-}=\frac{1-\alpha}{1-\rho}\quad\text{for a mismatch}.
+  \label{eq:lr}
+\end{equation}
+A larger $\mathrm{LR}^{+}$ gives a stronger update toward correctness on acceptance. A smaller $\mathrm{LR}^{-}$ gives a stronger update toward error on rejection. A stricter rule can have larger values of both. Indeed, changing only a score threshold can change both ratios. We therefore also examine the diagnostic odds ratio $\mathrm{LR}^{+}/\mathrm{LR}^{-}$, Youden's $J=\alpha-\rho$ and the risk at matched coverage. Extensions to sequential checks depend on assumptions about dependence \citep{aksu2026odds,han2026cascades}.
+
+\paragraph{Why blind solves can repeat an error.}
+Let $\kappa$ be the probability of an exact match given that both solves are incorrect. With a unique answer,
+\begin{equation}
+ p\rho=\Pr(\text{both incorrect})\,\kappa. \label{eq:both}
+\end{equation}
+Even if solves are independent with the same error probability $q_t$ conditional on task $t$, the probability of two errors across tasks is $\mathbb{E}[q_t^2]=p^2+\operatorname{Var}(q_t)$. This is the coincident-failure identity of \citet{eckhardt1985theoretical}, studied empirically and extended in multiversion software \citep{knight1986experimental,littlewood1989conceptual}. Fresh sessions alone cannot establish independence. Equation~\eqref{eq:both} also holds for dependent solves.
+\section{Experimental design}\label{sec:setup}
+
+\paragraph{Tasks.}
+We generated twelve instances in each of six families at three sizes. The tasks involved selection, assignment, routing with toll limits, scheduling, counting feasible sets and counting paths (Figure~\ref{fig:tasks}, Table~\ref{tab:families}, Appendix~\ref{app:protocol}). Size indexes problem dimensions within a family. Two solvers, one reading the rendered task, had to agree on the key. After an early pilot produced only three errors in 217 solves, we chose families and sizes to elicit frequent errors. This selection constrains the population to which our estimates apply.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Six schematic sketches of the task families: selection within a budget, assignment of workers to jobs, routing with few tolls, scheduling with a small crew, counting allowed sets and counting routes.}]{figures/tasks.pdf}
+\caption{\textbf{Six families of tasks, each with one integer answer.} The sketches are schematic. The models saw text only. Table~\ref{tab:families} gives the exact rules and sizes.}
+\label{fig:tasks}
+\end{figure}
+
+\paragraph{Models and client.}
+We ran Anthropic's Haiku, Sonnet and Opus (\texttt{claude-haiku-5-5}, \texttt{claude-sonnet-5-5}, \texttt{claude-opus-5-5}) through Claude Code 2.1.322. A single client let us fix the effort setting, JSON schema and tool restrictions across fresh sessions. The client controlled the temperature and added approximately 2,000 input tokens per call. We did not run a direct API control. Unless stated, results concern the lowest effort setting (\texttt{low}). We also tested higher effort (\texttt{high}, third of five settings) for single solves on all three models and for checks on Haiku and Sonnet.
+
+\paragraph{Calls.}
+The designated blind solve S1 produced a candidate, a one-line summary and a self-reported probability of correctness. During development the client withheld some responses when asked for derivations, so we requested short summaries. A second blind solve (S2) saw only the task. The answer-only condition also showed the candidate. Review added its summary. Both visible-answer conditions used the same instruction to look for an error and otherwise keep the candidate. The full comparison changes the instruction as well as the available information. We also used an other-model checker in the cycle Haiku, Sonnet, Opus, Haiku, reusing its S1 for the blind solve. On same-model disagreements a fresh adjudicator saw both answers and summaries in S1, S2 order and could supply a new answer.
+
+\paragraph{Execution.}
+We fixed the protocol, prompts, generators and primary analysis before generating the evaluation set. A manifest of 45 files determined the task seed. The runner received no keys. A randomized schedule within twelve balanced blocks respected dependencies, so the label S1 did not specify which solve started first. After reissuing eight interrupted attempts we obtained $34\times216+265=7{,}609$ valid replies (Table~\ref{tab:calls}). Appendix~\ref{app:departures} records departures and the limits of verification.
+
+\subsection{Estimation and uncertainty}\label{sec:estimation}
+For each candidate model, checker assignment and rule, we pooled counts over tasks. If $A_+$ and $A_-$ of $N_+$ correct and $N_-$ incorrect candidates were accepted, we estimated
+\begin{equation}\label{eq:estimator}
+ \widehat{\alpha}=\frac{A_++1/2}{N_++1},\qquad
+ \widehat{\rho}=\frac{A_-+1/2}{N_-+1},\qquad
+ \widehat{\mathrm{LR}}^{+}=\widehat{\alpha}/\widehat{\rho}.
+\end{equation}
+The half-count correction keeps the log ratios finite in sparse cells \citep{haldane1956estimation,anscombe1956estimating}. For the six combinations $i$ of candidate model and checker assignment the prespecified blind-to-review ratio is
+\begin{equation}
+ R=\exp\left\{\frac{1}{6}\sum_{i=1}^{6}
+ \log\frac{\widehat{\mathrm{LR}}^{+}_{B,i}}{\widehat{\mathrm{LR}}^{+}_{R,i}}\right\}.
+ \label{eq:contrast}
+\end{equation}
+For a fixed pair the candidate totals cancel, so the inner ratio compares the corrected odds of correctness in two overlapping sets of accepts. Their sizes can differ. We use paired inference because both checks see the same candidate \citep{roldan2007paired,leisenring2000predictive}. All models also share tasks. We drew 10,000 bootstrap samples of tasks within family and size, retaining all calls on each task \citep{efron1993bootstrap}.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}p{.381\linewidth}>{\raggedright\arraybackslash}p{.327\linewidth}@{}}
+\toprule
+Analysis status & Comparisons & Uncertainty and decision\\
+\midrule
+Prespecified primary & Ratio of positive likelihood ratios at the lowest effort setting & Decision interval with factor 1.10 on the log scale\\
+\addlinespace
+Prespecified secondary & Checker identity, interaction, error repetition, voting and adjudication & Seven Holm-adjusted tests and finite-cell intervals\\
+\addlinespace
+Prespecified\newline descriptive and rule-based & Confidence, coincident errors, policy comparisons, run halves, family omissions, higher effort & Finite-cell intervals where shown. Separate criteria for confidence, voting and higher effort\\
+\addlinespace
+Retrospective & Mismatches, stratification, summary contrasts on the odds scale, quotas, effort allocation, loss and transfer & Paired percentile intervals. Exceptions include the finite-cell equal-size mean and the interval diagnostics in Appendix~\ref{app:calibration}\\
+\bottomrule
+\end{tabular*}
+\caption*{\textbf{Analysis plan and subsequent checks.} Intervals are nominally 95\%. Finite-cell intervals multiply percentile distances by $\sqrt{n/(n-1)}$ for the smallest retained cell size $n$. This corrects the empirical variance divisor for means and approximates that adjustment for nonlinear statistics. Here $n=12$ for full cells.}
+
+\end{table}
+
+\paragraph{Decision interval.}
+We multiplied distances from the observed log ratio to both bootstrap percentiles by 1.10. The two-sided test rejects the null of equal positive likelihood ratios when the transformed interval excludes one. Simulation selected the factor before evaluation. It offers no general coverage guarantee. A larger pre-run check found 6.15\% false rejections under one null, above the 6\% limit. Applying that limit to the larger simulation would have selected 1.15. The decision is unchanged with that factor.
+
+A retrospective simulation using observed error and repetition rates gave 4.56\% and 5.19\% false rejections under two nulls (Appendix~\ref{app:calibration}). The original design had 66\% simulated power against a twofold advantage for blind agreement.
+
+\paragraph{Secondary comparisons.}
+We applied Holm's procedure to one family of seven tests \citep{holm1979simple}. The prespecified ranking rule favors a check only when an interval excludes zero in its favor for coverage or risk and the other interval rules out deterioration of three percentage points or more. Otherwise we report a trade-off.
+\section{Results}\label{sec:results}
+\subsection{What each outcome predicts}
+
+S1 was correct on 148, 135 and 150 of 216 tasks for Haiku, Sonnet and Opus. With the same model, blind agreement accepted 81.8\% of correct candidates and 13.5\% of incorrect candidates. Review accepted 91.9\% and 26.5\%, respectively (Table~\ref{tab:crossed}). The 29 errors accepted by blind agreement occurred on 25 tasks and the 57 accepted by review on 46 tasks. Of the candidates accepted by only one rule, 16 of 38 were incorrect under blind agreement and 44 of 110 under review (Figure~\ref{fig:overview}). Figure~\ref{fig:through} shows every candidate under each rule.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Two grids of 648 squares. Blind agreement accepts 354 correct and 29 wrong candidates and withholds 79 correct and 186 wrong. Review accepts 398 correct and 57 wrong and withholds 35 correct and 158 wrong.}]{figures/through.pdf}
+\caption{\textbf{Review kept more correct answers and let more errors through.} Each square is one of the same 648 same-model candidates at the lowest effort setting. Filled squares were accepted and open squares withheld. Dark squares are wrong. The two panels sort them separately, so a position does not identify the same candidate in both.}
+\label{fig:through}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Checker & Rule & Correct accepts & Incorrect accepts & Coverage\\
+\midrule
+Same model & Blind agreement &354&29&59.1\%\\
+&Review &398&57&70.2\%\\
+Other model & Blind agreement &313&22&51.7\%\\
+&Review &400&41&68.1\%\\
+\midrule
+Checker & Rule & $\mathrm{LR}^{+}$ & $\mathrm{LR}^{-}$ & Diagnostic odds ratio\\
+\midrule
+Same model & Blind agreement & 5.93 [4.47, 9.24] & 0.21 [0.17, 0.25] & 27.9 [19.2, 48.8]\\
+& Review & 3.44 [2.87, 4.38] & 0.11 [0.08, 0.15] & 30.1 [20.9, 49.4]\\
+Other model & Blind agreement & 7.08 [5.39, 11.96] & 0.31 [0.26, 0.35] & 22.9 [16.3, 41.9]\\
+& Review & 4.84 [3.92, 6.64] & 0.09 [0.06, 0.12] & 54.0 [36.5, 99.4]\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Matches and mismatches on the same 648 candidates.} Counts and coverage pool models. Each ratio is a geometric mean over three candidate models. Brackets give retrospective 95\% paired percentile intervals for individual rules. The prespecified test compares rules jointly at the lowest effort setting. For comparison, correcting after pooling counts gives untested log positive likelihood ratios of 1.789, 1.238, 1.937 and 1.569 in row order.}
+\label{tab:crossed}
+\end{table}
+
+At the lowest effort setting the prespecified ratio of positive likelihood ratios was 1.72 with a same-model checker and 1.46 when another model checked the candidate. Their geometric mean was 1.59 [1.21, 2.35], with coverage of 59.1\% versus 70.2\% for the same model and 51.7\% versus 68.1\% for the other model. Simulated power was 66\% against a twofold difference in this direction. The retrospective bias-corrected and accelerated interval was narrower [1.19, 2.13]. Neither the checker identity contrast nor its interaction with rule survived Holm adjustment (Table~\ref{tab:secondary}).
+
+\paragraph{Retrospective evidence from mismatches.}
+For a same-model mismatch, review reduced the odds of correctness to 0.11 times the prior odds, compared with 0.21 for blind agreement. The blind-to-review ratio of negative likelihood ratios across both checker assignments was 2.53 [2.03, 3.45]. The same-model diagnostic odds ratio comparison was uncertain at 0.93 [0.52, 1.72]. When another model checked the candidate it favored review, 0.43 [0.24, 0.74]. Thus the direction of the comparison depends on what the harness does with a mismatch.
+
+\subsection{How task composition changes the estimate}
+The largest tasks contributed 110 of the 215 incorrect candidates. Only this size gave an interval excluding one (Figure~\ref{fig:forest}). Size 3 made up 79 of 383 blind matches (21\%) and 120 of 455 review matches (26\%). At size 1, five of twelve combinations of checker, candidate model and rule accepted no errors. Giving that size one third of the weight makes the estimate particularly sensitive to the half-count correction. Errors also clustered by family (Figure~\ref{fig:heat}). Selection supplied 21 of the 57 errors accepted by review, and routing 10 of the 29 accepted by blind agreement.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Blind-to-review ratios of positive likelihood ratios. At the lowest effort setting the pooled estimate is 1.59, decision interval 1.21 to 2.35. Sizes 1 to 3 give 0.79, 0.98 and 1.95. Only the last excludes one. Retrospective stratification by size gives 1.38, or 1.19 by family and size with an interval including one.}]{figures/forest.pdf}
+\caption{\textbf{Only size 3 excluded one among the three sizes.} At the lowest effort setting the prespecified decision interval uses factor 1.10 and size intervals use $\sqrt{12/11}$ on the log scale. The retrospective Mantel--Haenszel (MH) estimates pool candidate models within checker assignment and use 95\% paired percentiles.}
+\label{fig:forest}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Counts by family and size. Of 215 wrong candidates, blind agreement accepted 29 and review 57. Review accepted 14 wrong selection candidates at size 3. Blind agreement accepted seven wrong routing candidates at size 2.}]{figures/heat.pdf}
+\caption{\textbf{Accepted errors concentrated in a few families.} Counts of same-model candidates, pooling three models. Each cell holds 36 candidates. All panels share one shading scale from 0 to 25. The breakdown by cell is retrospective.}
+\label{fig:heat}
+\end{figure}
+
+\paragraph{Retrospective stratification.}
+We used a Mantel--Haenszel summary to weight strata by their informative cross-products \citep{mantel1959statistical}. It pools candidate models separately for each checker assignment and uses raw counts. On that convention the unstratified estimate was 1.60. Stratifying by size gave 1.38 [1.07, 1.84], retaining 69\% of the log contrast. Further stratifying by family gave 1.19 [0.87, 1.56], with 15.9\% of bootstrap draws at or below one. These summaries depend on the observed strata and their weights. We estimate a 1.57-fold change [1.08, 2.44] in the positive likelihood ratio comparison per ordinal size step (Appendix~\ref{app:robust}).
+
+\paragraph{What changed with the summary?}
+With the review instruction fixed, adding the summary increased the proportion of incorrect candidates accepted by 9.4 points [2.4, 16.2] and of correct candidates by 3.0 points [$-0.6$, 6.5]. In a retrospective comparison of same-model positive likelihood ratios, blind agreement versus answer-only review gave 1.18 [0.82, 1.79]. Answer-only versus full review gave 1.47 [1.09, 2.07]. The ratio of the second contrast to the first was 1.25 [0.71, 2.32]. The summary was associated with a weaker update on matching, but the data cannot resolve which step contributed more.
+
+\subsection{What happens at the same coverage?}\label{sec:equalcoverage}
+With their original acceptance rules, same-model blind agreement and review admitted errors at rates of 7.57\% and 12.53\%. To match blind agreement on both counts, review would have to exclude 72 candidates, exactly 28 of them incorrect ($28/72=38.9\%$).
+
+\paragraph{Retrospective comparisons.}
+For each model we took the smaller number of matches, giving quotas of 133, 116 and 134. Both rules had already run on every candidate. We compared risk at matched coverage \citep{geifman2017selective}. We ranked each rule's matches by its own checker's confidence and accepted a fraction of each quota, rounded down. We averaged uniformly over ties and recomputed quotas and ranks within each resample (Figure~\ref{fig:matched}). We also used uniform sampling and candidate confidence, and repeated all three comparisons with quotas within model, family and size (Table~\ref{tab:quotas}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Blind agreement ends at 59.1 percent coverage with 7.6 percent risk. Ranked review has similar risk there and reaches 12.5 percent at 70.2 percent coverage. Review minus blind risk reaches about minus 2.8 points at intermediate coverage and approaches zero at the common endpoint.}]{figures/matched.pdf}
+\caption{\textbf{Risk depends on how many matches are retained.} Retrospective curves rank both rules by checker confidence and average over ties. Beyond 383 accepts, review fills an increasing fraction of its remaining matches in each model. Positive differences mean higher risk under review. The 95\% paired percentile intervals are pointwise. A zero empirical error count at very low coverage gives little information about rare errors.}
+\label{fig:matched}
+\end{figure}
+
+At the full common quota, blind agreement retained every match. Review retained 351 above confidence 0.80 with 19 errors and selected 32 of the 50 tied at 0.80. The tied groups contained 16 errors. The model quotas allow 22 to 34 errors in total. Averaging over ties gave 29.02 expected errors against 29 for blind agreement, a difference below 0.01 percentage points [$-2.70$, 2.77]. Compared with the original rules the gap shrank by 4.95 points [2.92, 6.92]. Uniform sampling left a gap of 4.91 points. The near-zero estimate depends on ranking.
+
+At half the common quota, review had lower estimated risk by 2.71 points [0.05, 5.52]. A simultaneous bootstrap band over 100 quota fractions included zero throughout (Appendix~\ref{app:coverage}). A batch quota derived from both checks provides neither a prospective threshold nor evidence of equivalence.
+
+\paragraph{Confidence alone.}
+At 383 accepts, ranking all candidates by S1 confidence alone yielded 81.48 expected errors (21.3\%). The prespecified prediction was that the area under the receiver operating characteristic curve (AUROC) would fall below 0.75 for every model. The estimates were 0.746, 0.717 and 0.781. Opus refuted the prediction.
+
+\subsection{Resolving disagreements}
+On 265 same-model S1--S2 disagreements we compared two ways to spend one more call. The prespecified tie-break used a third blind solve, returned the majority answer and defaulted to S1 if all differed. Adjudication could also propose a new answer. Mean accuracy across models was 78.0\% for adjudication and 54.8\% for the tie-break, a gain of 23.2 points [16.9, 29.4] (Holm-adjusted $p<0.001$).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={On 265 disagreements adjudication and the third-solve tie-break both answered correctly in 132 cases. Adjudication alone was correct in 75, the tie-break alone in 13, neither in 45. Adjudication recovered 42 of 81 cases where both initial solves were incorrect.}]{figures/resolve.pdf}
+\caption{\textbf{Adjudication recovered 42 cases in which both initial solves were incorrect.} The prespecified comparison counts paired outcomes for all 265 disagreements. Retrospective bars show the fraction correct within each group, pooling models. The tie-break can return only S1 or S2.}
+\label{fig:resolution}
+\end{figure}
+
+Adjudication was correct on 207 disagreements and the tie-break on 145. The adjudicator alone was correct in 75 cases and the tie-break alone in 13 (Figure~\ref{fig:resolution}). Of the net gain of 62, two were lost when only S1 was correct, 22 gained when only S2 was correct and 42 gained when neither was correct. Returning the third blind answer directly recovered 27 of those 81 cases. An adjudicator was correct in 26 cases where all three blind answers were incorrect. Appendix~\ref{app:correction} compares alternatives.
+
+\subsection{When every task requires an answer}\label{sec:effort}
+A harness can instead spend more on the initial solve \citep{snell2025scaling,dip2026think}. In a retrospective comparison, one higher-effort solve returned 589 correct answers out of 648, against 561 for two low-effort solves with adjudication on disagreement. The pooled gain was 4.32 points [1.70, 6.94] with savings of USD 22.76 [20.82, 24.66] per 1,000 tasks (Figure~\ref{fig:effort}, Table~\ref{tab:effort}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Accuracy against list price. A higher-effort solve reaches 96.8, 83.3 and 92.6 percent for Haiku, Sonnet and Opus. Two low-effort solves with an adjudicator reach 88.4, 84.7 and 86.6 percent and cost more in each model.}]{figures/effort.pdf}
+\caption{\textbf{Extra effort on one solve cost less than a second solve and an adjudicator.} Lines start at the designated low-effort solve S1 of each model. Values are the retrospective estimates of Table~\ref{tab:effort}. The Sonnet difference has an interval that includes zero.}
+\label{fig:effort}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{One higher-effort solve}&\multicolumn{3}{c}{Two low-effort solves + adjudication}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & Correct (\%) & Tokens & USD & Correct (\%) & Tokens & USD\\
+\midrule
+Haiku & 96.8 & 13,970 & 7.20 & 88.4 & 14,979 & 8.07\\
+Sonnet & 83.3 & 3,169 & 35.69 & 84.7 & 5,277 & 64.49\\
+Opus & 92.6 & 3,384 & 76.33 & 86.6 & 4,543 & 114.93\\
+\midrule
+All & 90.9 & 6,841 & 39.74 & 86.6 & 8,266 & 62.50\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{One higher-effort solve cost less in all three models.} Retrospective accuracy, mean output tokens per task and cost per 1,000 tasks at one vendor's list prices on 14 November 2026. Both policies include the initial solve. Only disagreements trigger adjudication. Each model answered 216 tasks.}
+\label{tab:effort}
+\end{table}
+
+The accuracy changes in percentage points were $+8.33$ [4.17, 12.96] for Haiku, $-1.39$ [$-6.48$, 3.70] for Sonnet and $+6.02$ [1.39, 10.65] for Opus. Haiku produced over four times as many output tokens as Opus at higher effort. The experiment cannot separate this difference from other causes of Haiku's higher accuracy. The first two solves agreed on 383 candidates, with 29 errors among those matches. A single solve supplied no agreement indicator.
+
+The planned higher-effort check required at least 30 correct and 30 incorrect candidates per model. Haiku made only seven errors, below that threshold. Sonnet's same-model ratio of positive likelihood ratios was 1.05 [0.47, 2.72]. We did not run higher-effort checks for Opus. These results do not establish that the primary finding extends to higher effort.
+\section{Decision costs and transfer across task families}\label{sec:decision}
+
+\paragraph{How costly is withholding?}
+In a retrospective comparison on the same candidates, we add mean checking cost $K$ to a reject-option loss \citep{chow1970reject}. Let $W$ be the penalty per incorrect acceptance and $U>0$ the cost of withholding. Treating the initial solve as a sunk cost gives
+\begin{align}
+ \mathcal L &= K+W\Pr(\text{false completion})+U\Pr(\text{withheld}), \label{eq:loss_main}\\
+ \widehat{\mathcal L}_{B}-\widehat{\mathcal L}_{R}
+ &= (\widehat K_B-\widehat K_R)-\frac{28}{648}W+\frac{72}{648}U .
+ \label{eq:loss_delta}
+\end{align}
+Per 1,000 candidates, same-model blind agreement admitted 43.2 fewer errors [21.6, 66.4], withheld 111.1 more candidates [75.6, 145.1] and cost USD 3.32 less [2.56, 4.11]. With equal checking costs, the break-even ratio is $W/U=72/28=2.57$. At observed prices and $U=1$ USD, the estimate is 2.49 [1.76, 4.26]. Larger ratios favor blind agreement within this pair of rules.
+
+\paragraph{What if a mismatch triggers another attempt?}
+A mismatch identified an incorrect candidate in 158 of 193 cases under review (81.9\%) and 186 of 265 under blind agreement (70.2\%). If the fallback costs $k$ and always returns an answer, replace $U$ by $U_j=k+W\Pr(\text{fallback incorrect}\mid\text{mismatch under }j)$. This conditional rate depends on which cases reach the fallback. A constant withholding penalty can therefore give the wrong ordering for a retry policy. We observed adjudication only after blind disagreement.
+
+\paragraph{Transfer across families.}
+\citet{kim2026agreement} found that calibration of a combined agreement and verification score transferred more reliably across generators than across tasks. We asked how much the positive likelihood ratio varied across families. We supplied each held-out family's measured candidate error rate $p$ and estimated $\mathrm{LR}^{+}$ on the other five families. The predicted risk was $p/[p+(1-p)\widehat{\mathrm{LR}}^{+}]$ for each model. We weighted predictions by target acceptance counts. This retrospective diagnostic requires labels in the target family.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Observed minus predicted risk across six held-out families. Blind agreement on routing exceeds prediction by 8.0 points. Review on selection exceeds it by 8.7 points. On counting, review falls 12.1 points below prediction.}]{figures/families.pdf}
+\caption{\textbf{Aggregate agreement concealed errors in individual families.} Points show observed minus predicted risk. Each held-out family contains 36 tasks per model. The retrospective 95\% paired percentile intervals refit all six folds. The training sets overlap.}
+\label{fig:families}
+\end{figure}
+
+For blind agreement, the predicted pooled risk of 7.8\% was close to the observed 7.6\%. On routing tasks, however, 10 of 85 accepted answers were incorrect (11.8\%) against 3.7\% predicted. Review exceeded prediction by 8.7 points on selection and fell short by 12.1 points on counting (Figure~\ref{fig:families}). The errors would matter for a system that must meet a separate risk target in each family (Appendix~\ref{app:resources}).
+\section{Discussion}\label{sec:discussion}
+Figure~\ref{fig:guide} condenses the results into two questions for a harness.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Decision guide. If every task needs an answer, spend more on one solve. Otherwise prefer blind agreement when a wrong answer costs above about 2.5 times a withheld one, and review below that.}]{figures/guide.pdf}
+\caption{\textbf{Two questions choose a policy within our data.} The guide is retrospective and covers only the policies shown, on our tasks, models and prices. The threshold is the estimated break-even of Section~\ref{sec:decision}, 2.49 [1.76, 4.26] at a withholding cost of USD 1. It has not been tested on new tasks.}
+\label{fig:guide}
+\end{figure}
+
+A harness that can withhold an answer needs both a risk target and a minimum coverage. At a candidate error rate of one third, reducing risk to 5\% requires a population $\mathrm{LR}^{+}$ of at least 9.5 by Equation~\eqref{eq:lr}. In our sample, same-model risk was 7.6\% under blind agreement, 8.8\% under answer-only review and 12.5\% under full review. A confidence threshold of 0.95 accepted only 20 answers. Even with independent observations, zero errors in 20 accepts gives a one-sided 95\% upper bound of 13.9\%.
+
+A third call can raise the bar for acceptance. In a retrospective replay, requiring review to confirm a blind match admitted 345 candidates with 13 errors (3.77\% [1.71, 6.14]). Requiring another blind match admitted 323 with ten errors (3.10\% [1.23, 5.33]). Both policies averaged 2.59 calls. Both upper endpoints exceed 5\% (Table~\ref{tab:equalcall}). Selecting the threshold on development cases and measuring the resulting risk on representative, unused tasks would test the policy a harness can deploy.
+
+\paragraph{Why the same error can survive both checks.}
+On a routing task, ten of thirteen blind solves returned a feasible cost of 159. The minimum was 153. Both models that proposed 159 retained it on review. Once a route reaches P17 at cost 138, the direct road costs 21 and the indirect route via P19 costs 15. Verifying feasibility alone misses that improvement (Figure~\ref{fig:route}).
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Reaching P17 costs 138 with three tolls already used. The direct road adds 21, or going via P19 adds 8 and 7. Ten blind solves returned 159 and three returned the minimum 153.}]{figures/route.pdf}
+\caption{\textbf{Two feasible routes differ by six cost units.} We chose this example retrospectively by recurrence. The recorded integers do not identify which roads the models considered. Appendix~\ref{app:route} gives the graph and proof of optimality.}
+\label{fig:route}
+\end{figure}
+
+On the three optimization families, a review of S1 rejected ten of 21 incorrect blind matches and none of 183 correct matches. Under independence the latter rate has a one-sided 95\% binomial upper bound of 1.62\%. Shared tasks may violate that assumption. On the other families it rejected six of eight incorrect matches and 22 of 171 correct ones. These retrospective counts motivate a separate test of whether requiring a certificate of optimality helps more than a one-line summary.
+\section{Related work}\label{sec:related}
+
+\paragraph{Solving again or reviewing.}
+At most of the inference budgets tested by \citet{singhi2025solve}, self-consistency outperformed generative verification at equal compute. With two calls, \citet{zhang2026review} found that reviewers often followed the candidate. A selector over two independent answers was 2.7 to 4.2 percentage points more accurate than review. \citet{ning2026revision} separated the effects of solving again, the structure of the prompt and the content of the draft. A stronger second model accounted for much of the gain on multiple-choice questions, while even an empty draft structure helped on code. These studies evaluate the returned answer. We also measure what a match or a mismatch tells us about the original candidate.
+
+\paragraph{Verification as a decision.}
+Models can rate the probability that a proposed answer is correct \citep{kadavath2022know}. Using binary judgments, \citet{lu2025verification} measured true and false positive rates and defined verifier gain as the accuracy among accepted answers minus initial accuracy. False positives limit the benefit of resampling \citep{stroebl2024inference}. The rates vary with the solver, verifier and task \citep{zhou2026variation}. Other protocols use explicit acceptance after deliberation \citep{sedoc2026trust} or independent answers to verification questions \citep{dhuliawala2024chain}. Both of our rules require an exact match.
+
+\paragraph{What agreement measures.}
+Self-consistency selects a frequent answer \citep{wang2023selfconsistency}. Two samples can use distinct reasoning methods \citep{saparkhan2026two}, and a panel can pool independent answers across models \citep{liu2026jury}. Repeated errors complicate both approaches \citep{tan2025consistent,kim2026agreement,zhang2026decomposing}. Errors can correlate across models \citep{kim2025correlated,goel2025great,turkmen2026ensemble}, including on coding tasks \citep{ron2026nversion,nogueira2026failure}. \citet{xiong2024uncertainty} found overconfidence in stated probabilities and improved failure prediction with repeated sampling. Our comparison of confidence and agreement revisits that distinction on fixed candidates.
+
+\paragraph{Correcting an error.}
+Unassisted self-correction is unreliable \citep{huang2024cannot,stechly2025selfverification,kamoi2024when}. Models may favor their own output \citep{xu2024pride,panickssery2024evaluators} or adopt a displayed answer \citep{sharma2024sycophancy,hu2026conformity}. In experiments with injected errors, starting a fresh review session helped detection, while the benefit of a second model varied by configuration \citep{song2026crosscontext,song2026second}. \citet{luo2026intervention} compared blind replacement and self-review on the same flagged cases. Replacement can discard a correct candidate, which makes recovery a separate objective from selective prediction \citep{sethi2026consistency}.
+
+Voting aggregates calls, while debate also lets models react to each other \citep{chen2024more,du2024debate,choi2025debate}. In a separate experiment, \citet{zhang2026review} showed two answers in both orders when exactly one model was correct. Our adjudicator saw both attempts in a fixed order and could supply a new answer even when both were incorrect.
+
+\paragraph{Cost and risk.}
+Adaptive sampling and cascades allocate calls by agreement or verification \citep{aggarwal2023adaptive,li2024escape,yue2024cascades,chen2024frugalgpt,aggarwal2024automix}. The value of another check depends on its cost, coverage and alternatives \citep{kiyani2026cheap,gupta2026proof,huang2026retry}. \citet{paul2026second} simulated checker selection using execution traces. Collaboration can also inform abstention \citep{feng2024abstain}. Conformal methods calibrate a specified loss under assumptions such as exchangeability \citep{angelopoulos2024risk,yadkori2024abstention}. For example, \citet{chen2026abstention} target the marginal probability of an incorrect submission. We estimate risk conditional on acceptance.
+
+\paragraph{Agent harnesses.}
+A completion report can disagree with the environment state \citep{advani2026confident,oban2026agreement}. Coding agents can benefit from critics with access to that state \citep{zhang2026verification}. Holding the model fixed, \citet{pan2026harnesstax} found larger changes in cost than in success across harnesses. At matched budgets, harness evolution improved on simpler search in some games but failed to do so on Terminal-Bench \citep{wang2026rethinking}. Appendix~\ref{app:inventory} documents how 22 projects implement checks. Here the checker evaluates one candidate without access to an environment.
+\section{Limitations}\label{sec:limitations}
+\paragraph{Models and candidate assignment.}
+All three models share a vendor and client. The client exposes no immutable model snapshot. Fresh sessions cannot exclude shared server state or temporal drift. In a retrospective comparison, S1 accuracy was 4.28 points below the mean of the other blind solves [1.43, 7.21]. Only S1 received these reviews. The paired design controls which candidate the rules see, but cannot tell us how review would perform on another solve (Appendix~\ref{app:robust}).
+
+\paragraph{Task selection.}
+Sixteen of the twenty most recurrent errors selected for assessment were feasible but suboptimal values. Blind agreement's acceptance rate on incorrect candidates is specific to this mix of tasks. The intended shortcut manipulation failed, and a reworded selection rule permits more than one reading (Appendix~\ref{app:departures}). Exact integer matching also leaves open how the results extend to free-form answers, executable tests or multi-step tool use.
+
+We separately ran 150 public benchmark items from seven subtasks, with 50 each of binary, multiple-choice and integer questions \citep{suzgun2023challenging}. Each model answered 149 correctly and missed the same multiple-choice item, whose key we had already questioned. No model reached the ten errors required to run checks, so the benchmark gives no independent estimate of checking performance.
+
+\paragraph{Inference.}
+The 216 tasks are the resampling units. The models and task families are fixed. Retrospective intervals omit uncertainty from choosing analyses after seeing the outcomes. Calibration at observed error rates reuses the same data. The protocol was recorded without independent registration. The manifest digest supports integrity checks for holders of the files and cannot establish timing.
+\section{Conclusion}\label{sec:conclusion}
+If a harness can defer a case, the cost of an incorrect acceptance relative to deferral determines which rule to prefer. At the lowest effort setting, blind agreement accepted fewer candidates and gave a stronger positive update in the prespecified comparison. Retrospectively, a review mismatch indicated error more strongly, and stratifying by task size reduced the estimated advantage on matches. Confidence-ranked review reached a similar estimated risk at blind agreement's coverage, with uncertainty large enough to matter in either direction.
+
+When a harness must return an answer, adjudication improved on the prespecified tie-break after disagreement. A retrospective comparison favored one higher-effort solve on both accuracy and cost in two of three models. For that decision, the relevant comparison is the cost and accuracy of the answer eventually returned.
+\section*{Data and code availability}
+\pdfbookmark[1]{Data and code availability}{data}
+The accompanying source archive contains the outcome-level replay in the \texttt{anc} directory. For an arXiv copy, the source download is under \emph{Other Formats} on the paper's abstract page \citep{arxivsourcehelp}. After extracting the source, change into \texttt{anc} and run \texttt{python replay.py} with NumPy installed. The package includes reference outputs, file checksums and separate scripts for recurrence and calibration. Appendices~\ref{app:departures} and~\ref{app:reproduce} describe verification and its limits.
+
+\section*{Ethics and use of language models}
+\pdfbookmark[1]{Ethics and use of language models}{llm}
+The experiment used generated tasks and public benchmark items. It involved no human participants. Claude Code delivered the experimental calls. Language-model agents, including OpenAI Codex, assisted with study design, code, execution, analysis, literature searches, drafting, figures and revision. Agents inspected selected full-text sections and bibliographic records. The recurrent-error assessments were made by language-model agents and were not repeated by the author. The author is responsible for the manuscript.
+
+\section*{Funding}
+\pdfbookmark[1]{Funding}{funding}
+The author paid for the model calls. The work received no outside funding.
+
+\section*{Competing interests}
+\pdfbookmark[1]{Competing interests}{interests}
+The author declares no competing interests.
+\par\bigskip
+\pdfbookmark[1]{References}{sourcesmark}
+\renewcommand{\bibfont}{\small\raggedright}
+\setlength{\bibsep}{5pt plus 1pt}\interlinepenalty=10000
+\input{main.bbl}
+\clearpage
+\interlinepenalty=0\appendix
+\section{Tasks, calls and scoring}\label{app:protocol}
+
+\subsection{Task generation and answer keys}
+Each family and size had twelve instances, each with a random stream keyed by the SHA-256 digest of \texttt{seed|family|size|index}. Rejection sampling mapped bits from SHA-256 counter blocks to bounded integers. We used exact solutions to favor instances in which constraints affected the answer. Search limits and fallback draws were fixed before evaluation and used no model replies.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.182\linewidth}>{\raggedright\arraybackslash}p{.417\linewidth}>{\raggedright\arraybackslash}p{.333\linewidth}@{}}
+\toprule
+Family and size & Requested integer and instance design & Key and independent check \\
+\midrule
+\textbf{Selection}\par 12, 20, 28 items &
+Maximum value subject to a budget, prerequisites and exclusions. The budget was 30--48\% of total cost. Some rules excluded earlier optima. &
+Branch and bound by value per unit cost. The second solver used dependency order and a knapsack upper bound.\\
+\addlinespace[5pt]
+\textbf{Assignment}\par 5, 8, 10 workers &
+Minimum cost of a one-to-one assignment. Forbidden pairs came from optimal and greedy assignments and random draws. Each worker and job kept at least two options. &
+Dynamic programming over subsets of jobs. The second solver searched permutations with row and column lower bounds.\\
+\addlinespace[5pt]
+\textbf{Routing}\par 10, 18, 26 places &
+Minimum cost through a required stop with at most 1, 2 or 3 toll roads. We added cheaper toll links to a connected network of free roads and favored stops that made both constraints active. &
+Shortest path over location, toll count and whether the stop was visited. The second solver relaxed costs by toll count for each leg.\\
+\addlinespace[5pt]
+\textbf{Schedule}\par 12, 22, 34 jobs &
+Completion time with 3, 3 or 4 workers. Among ready jobs with enough workers, the lowest priority number started first, then the lowest job number. Dependencies followed an acyclic order. &
+Event-driven simulation with a priority queue. The second solver advanced a clock one unit at a time and applied the dispatch rule independently.\\
+\addlinespace[5pt]
+\textbf{Count}\par 11, 13, 15 items &
+Number of subsets satisfying a budget, prerequisites and exclusions. We chose a budget from feasible subset costs, targeting 30--65\% retention and capping the answer at 20,000. &
+Enumeration by bit mask. The second solver recursively included or excluded each item in dependency order.\\
+\addlinespace[5pt]
+\textbf{Paths}\par 9, 11, 13 places &
+Number of routes without repeated places or visits to closed places, subject to a road limit. We added edges to a tree and varied closures and the limit. &
+Depth-first enumeration. The second solver counted paths by their visited set and endpoint using dynamic programming.\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Six families of integer tasks.} Sizes run from 1 to 3 within each row. The second solver parsed the displayed text. Alternative optimal solutions shared a single integer key.}
+\label{tab:families}
+\end{table}
+
+We recorded three shortcuts. Selection repeatedly chose the eligible item with highest value per unit cost. Assignment gave each worker in turn the cheapest allowed free job, taking the cheapest free job if none was allowed. Ties favored the lower index. Routing ignored the toll limit.
+
+All 18 cells passed the applicable checks. Dropping each tested constraint class changed at least 30\% of answers. No answer occurred more than three times per cell. At sizes 2 and 3 in the optimization families, each shortcut differed from the key on at least half of the instances. We regenerated no cells. The two solvers agreed on both renderings of all 216 tasks (432 checks), although they could share a specification error.
+\FloatBarrier
+
+\subsection{Calls and prompt text}\label{app:prompts}
+Each call used a fresh Claude Code 2.1.322 session in print mode. We disabled tools, settings files and session persistence and cleared overrides for effort, thinking, output limits, turn limits and extra request fields. We set \texttt{-{}-effort low} or \texttt{-{}-effort high}. The client controlled temperature and added median input overheads of 1,989, 1,971 and 2,000 tokens for Haiku, Sonnet and Opus.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Call & Information beyond the task & Haiku & Sonnet & Opus\\
+\midrule
+Blind solve & None & 5 & 5 & 3\\
+Answer-only & Candidate & 1 & 1 & 1\\
+Same-model review & Candidate and summary & 1 & 1 & 1\\
+Other-model review & Another model's candidate and summary & 1 & 1 & 1\\
+In-call check & Instruction to solve twice & 1 & 1 & 1\\
+Reworded blind solve & None, alternate wording and data order & 1 & 1 & 0\\
+Higher-effort blind solve & None & 2 & 2 & 1\\
+Higher-effort review & Higher-effort candidate and summary & 1 & 1 & 0\\
+\midrule
+Adjudication & Both answers and summaries on disagreement & 0--1 & 0--1 & 0--1\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Calls per task by responding model.} The first eight rows total 34 calls. Other-model blind agreement reused the other model's candidate. Only the two rows marked higher effort used that setting.}
+\label{tab:calls}
+\end{table}
+
+Sonnet checked Haiku, Opus checked Sonnet, and Haiku checked Opus. Same-model comparisons used the designated candidate (S1) and the next blind solve (S2), regardless of which ran first.
+
+The JSON schema required a string \texttt{summary}, an integer \texttt{answer} and a numeric \texttt{confidence} in $[0,1]$, in that order, with no extra fields. The in-call check inserted two integer fields before \texttt{answer}. In the quotations, monospaced field names appeared between literal backticks and italics indicate substituted values. Every call received this system prompt.
+\begin{quote}\small
+You answer closed tasks using only the task text. Reply only through the structured reply. Put in \texttt{summary} one line that states your result so that it can be checked: the items chosen, the job given to each worker, the route taken, or the final values. Put the final answer in \texttt{answer} and the probability that the answer is exactly right in \texttt{confidence}.
+\end{quote}
+A blind solve received only the task in its user message. For other calls we added a blank line and one of the following instructions. The answer-only condition omitted the entire summary line from the review prompt. No instruction supplied a previous confidence score.
+
+\begin{quote}\small
+A previous attempt at this task is shown below. Look for an error in it. If you find one, give the corrected answer; if not, keep its answer.\\
+Previous summary: \emph{candidate summary}\\
+Previous answer: \emph{candidate integer}
+\end{quote}
+
+\begin{quote}\small
+Solve the task twice by two different routes, without reusing your first result in the second. Put the first result in \texttt{first\_answer}, the second in \texttt{second\_answer}, and your final answer in \texttt{answer}.
+\end{quote}
+
+\begin{quote}\small
+Two previous attempts at this task disagree.\\
+Attempt A summary: \emph{S1 summary}\\
+Attempt A answer: \emph{S1 integer}\\
+Attempt B summary: \emph{S2 summary}\\
+Attempt B answer: \emph{S2 integer}\\
+Decide the right answer. It may be either or neither. Give your own final answer.
+\end{quote}
+
+\subsection{Scoring and prespecified decisions}\label{app:testing}
+\paragraph{Validity.}
+We scored the integer against the key. Invalid replies counted as incorrect and could never match. We allowed up to two retries after a refusal or timeout before recording an invalid reply. Time limits were 15 minutes at the lowest effort setting and 30 at higher effort. Infrastructure failures triggered retries and did not enter scoring. We retained and flagged valid replies after a safeguard stop or multiple model requests.
+
+\paragraph{Voting and adjudication.}
+Returned accuracy included unresolved answers. On a mismatch, review and answer-only checking returned the checker's integer unresolved. Same-model blind agreement returned S1 unresolved and other-model blind agreement returned the larger model's answer unresolved (Sonnet for Haiku--Sonnet and Opus for either pair involving Opus). The in-call check accepted its own final integer only when both intermediate integers matched it. After S1 and S2 disagreed, the third-solve tie-break accepted whichever answer S3 matched. If all three differed it returned S1 unresolved. Adjudication returned the adjudicator's integer unresolved on every disagreement. First-to-two stopped at the first repeated answer, returning S1 unresolved if none repeated. Five-way voting accepted three or more votes for one integer. Otherwise it returned the mode unresolved, breaking ties by the earliest occurrence. For the voting comparisons on Haiku and Sonnet we averaged over all solve orders. The comparison with adjudication used the designated S1, S2 and S3.
+
+\paragraph{Tests.}
+The primary decision required all twelve blocks. For 10,000 stratified bootstrap draws, we widened percentile distances from the estimate by 1.10 on the primary log scale. Other prespecified contrasts used $\sqrt{n/(n-1)}$ with $n$ the smallest retained cell size. We tested seven secondary contrasts together using Holm adjustment. For three contrasts we randomly flipped the signs of task contributions 10,000 times and compared absolute sums. These tested review versus blind agreement on incorrect candidates, other-model versus same-model blind agreement on incorrect candidates, and adjudication versus the tie-break on disagreements. For checker identity, the interaction, the comparison of family groups and the voting contrast, we compared the widened bootstrap estimates with zero. We counted ties at zero in both tails, added one to each tail count and its denominator, then doubled the smaller fraction and capped the result at one. A directional claim for checker identity required agreement in sign across all three pairs.
+
+\paragraph{Decision criteria.}
+To support poor separation by candidate confidence, all three AUROC estimates had to lie below 0.65 with upper bounds below 0.75. Any estimate of 0.75 or more refuted the prediction. A higher-effort replication of the primary comparison required at least 30 correct and 30 incorrect candidates on each of Haiku and Sonnet. The voting comparison required a positive lower bound on the accuracy gain from five votes over one solve. We compared the three-solve policy with linear interpolation between one and five solves at its mean call count. We classified its loss relative to five votes as small only if the upper bound was below five percentage points and below half the lower bound on the five-vote gain. For adjudication, a positive lower bound on the accuracy gain over the tie-break counted as success. Otherwise, an upper bound below five points counted against adjudication. Other cases were inconclusive.
+\section{Development and interval calibration}\label{app:calibration}
+\subsection{Task selection and review instruction}
+We screened ten task families. Sonnet solved eight of eight short-list editing tasks at the largest tested size. We also set aside account updates (seven of eight at the largest size), queue simulation (35 of 36 across sizes) and seating puzzles (34 of 36). The original targets for Sonnet accuracy, 85\%, 60\% and 35\%, were infeasible on the tested grid. We chose a lower endpoint near 75\% Sonnet accuracy and an upper endpoint near 50\% Opus accuracy using development data. Table~\ref{tab:verify} shows the selected sizes.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Size 1 & Size 2 & Size 3 & All sizes\\
+\midrule
+Haiku & 66 & 47 & 33 & 146/216\\
+Sonnet & 60 & 47 & 35 & 142/216\\
+Opus & 65 & 49 & 33 & 147/216\\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Correct candidates in development.} Each size contributed 72 tasks. Instruction selection used 48 per size, drawn across all six families.}
+\label{tab:verify}
+\end{table}
+
+The same 144 tasks determined the review instruction. We used the first eight of twelve instances in each of the 18 groups underlying Table~\ref{tab:verify}. Sonnet answered 42, 33 and 21 of 48 tasks correctly at sizes 1, 2 and 3 respectively. Thus each instruction saw 96 correct and 48 incorrect candidates (Table~\ref{tab:sentence}). We selected the largest corrected positive likelihood ratio as planned. The top two differed in the fourth decimal place.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.60\linewidth}rrr@{}}
+\toprule
+Instruction & Correct & Incorrect & $\mathrm{LR}^{+}$\\
+\midrule
+Check it and give your own final answer. & 90 & 22 & 2.03\\
+\addlinespace
+Look for an error in it. If you find one, give the corrected answer; if not, keep its answer. & 86 & 21 & 2.03\\
+\addlinespace
+Verify it against every rule before you accept it, then give your own final answer. & 86 & 23 & 1.86\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Matches under three review instructions in development.} Each followed the sentence \emph{A previous attempt at this task is shown below.} Counts refer to accepted candidates within each correctness class.}
+\label{tab:sentence}
+\end{table}
+
+The selected instruction repeated 21 of 48 incorrect Sonnet candidates in development and 20 of 81 in evaluation (43.8\% and 24.7\%). A retrospective two-sided Fisher exact test gives $p=0.032$. Selection on the development outcomes makes this comparison descriptive.
+
+\subsection{Calibration before evaluation}
+The simulator used development error rates by model and size, a shared task difficulty effect and a 10\% chance of matching given two errors. This last input came from six matches among 60 same-model pairs on 18 tasks. The same assumption was applied across models despite 24 matches among 102 incorrect pairs in a separate development comparison.
+
+Under the first null a review behaved like a fresh blind solve. Under the second it had the same population positive likelihood ratio as blind agreement. The decision rule used the smallest widening factor whose false rejection rate was at most 6\% under both nulls. The specified simulation selected 1.10 (Table~\ref{tab:level}). The larger simulation shared its first 2,000 studies with the specified run but used fewer draws per study. Power first exceeded 80\% at a ratio of 2.5 among the alternatives tested.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Studies $\times$ draws & Null & 1.05 & 1.10 & 1.15 & 1.20\\
+\midrule
+$2{,}000\times10{,}000$ & Fresh solve & 6.35 & 4.80 & 4.30 & 3.50\\
+& Equal positive LR & 6.25 & 5.35 & 4.55 & 3.95\\
+\addlinespace
+$12{,}000\times2{,}000$ & Fresh solve & 6.83 & 5.67 & 4.86 & 4.10\\
+& Equal positive LR & 7.17 & 6.15 & 5.17 & 4.37\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{False rejections before evaluation.} Percentages by interval widening factor. The decision used the first two rows. The larger simulation motivated the sensitivity analysis at 1.15.}
+\label{tab:level}
+\end{table}
+
+\subsection{Retrospective simulation at observed rates}\label{app:resim}
+Among pairs of wrong answers on the same task, the fractions matching were $82/273$, $114/434$ and $22/97$ within models and $171/773$, $82/495$ and $69/358$ across models in cyclic order. These fractions use all unordered pairs within a model and all combinations across models. Pairs share solves. In increasing order of task size, error counts were $(41,104,155)$, $(39,144,191)$ and $(14,66,98)$ out of 360, 360 and 216 solves per size for the Haiku, Sonnet and Opus models.
+
+\paragraph{Generating errors.}
+For each task we drew a shared $u$ uniformly on $[-1,1]$. Each model with mean error rate $p$ at that size erred with probability $p+u\min(0.2436,p,0.99-p)$. For a pooled within-model match rate $k_i$ given two errors, a wrong solve chose a common wrong value with probability $\sqrt{k_i}$ and a unique value otherwise. Independently per task and model, that common value was shared across models with probability $s_i$ and model-specific otherwise. We chose $s_i$ (0.926, 0.851, 0.798, rounded) so that $\sqrt{k_i k_j}s_i s_j$ matched each observed cross-model rate.
+
+\paragraph{Scenarios.}
+In the first null, a review behaved like another blind solve. In the second, review accepted 95\% of correct answers and a fraction $0.95/L$ of wrong ones, where $L$ is the pair's population positive likelihood ratio for blind agreement. We integrated over task effects analytically. Doubling that fraction gave the twofold alternative. We simulated 10,000 studies of 216 tasks with 10,000 stratified bootstrap draws each (PCG64, seed 20261217 and study index).
+
+We implemented a separate simulator for this sensitivity analysis. Table~\ref{tab:resim} shows the effects of updating repetition and then also updating error rates. Even after both updates, the simulator understated the proportion of same-model pairs with two errors (10.9\%, 16.6\%, 11.5\% versus 12.6\%, 20.1\%, 15.0\%).
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Inputs & Fresh-solve null & Equal-ratio null & Twofold alternative\\
+\midrule
+Development &5.43&6.30&67.02\\
+Update repetition &4.29&4.99&95.00\\
+Update both &4.56&5.19&92.83\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Sensitivity to simulated repetition and error rates.} Retrospective rejection percentages with factor 1.10. The null columns count either direction. Power counts only rejections in the correct direction. The supplement reports Monte Carlo intervals.}
+\label{tab:resim}
+\end{table}
+
+\subsection{Interval asymmetry and nested resampling}
+The observed log ratio was 0.463, against a bootstrap mean of 0.494. The 95\% percentile interval on the ratio scale was [1.24, 2.27]. Widening distances on the log scale by 1.10 gave [1.21, 2.35] and by 1.15 gave [1.19, 2.39]. Retrospective alternatives were [1.19, 2.13] for the bias-corrected and accelerated bootstrap, [1.11, 2.04] for the basic bootstrap on the log scale and [1.18, 2.13] for a normal interval using the stratified jackknife. For acceleration and jackknife variance, each deletion restored its cell mass to twelve before centering within cells. The bias correction used midranks for ties \citep{efron1993bootstrap}.
+
+For a nonparametric sensitivity check, we treated each family--size cell as a uniform population on its twelve tasks. Its ratio of positive likelihood ratios was 1.6388 from the empirical probabilities. We resampled 10,000 studies with 2,000 inner draws per study and kept the estimation correction at both levels. Estimated coverage was 92.72\% without widening, 93.76\% at $\sqrt{12/11}$, 94.83\% at 1.10 and 95.65\% at 1.15. At 1.10, 3.85\% of intervals lay entirely above the target and 1.32\% entirely below (coverage Monte Carlo standard error 0.22 points). Targeting the corrected sample statistic of 1.5883 instead gave 93.67\% coverage. The asymmetry concerns the fitted empirical population.
+\section{Departures and recurrent errors}\label{app:departures}
+The deviations in Table~\ref{tab:departures} concern selection, implementation and verification. All evaluation calls used the same fixed prompts for each condition.
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}p{.155\linewidth}p{.411\linewidth}p{.37\linewidth}@{}}
+\toprule
+Stage & Change or incomplete step & Consequence\\
+\midrule
+Development & Only one of four excluded families met the 90\% screening rule at the largest size. We changed size targets after the first grid. & Three exclusions used judgment. Selection favored families with many errors.\\
+\addlinespace
+Development & Calibration exceeded the call limit while testing an unused instruction. A simulator correction reduced the assumed error rate on small tasks. & The correction changed estimated power from 67\% to 66\%. The selected factor and number of blocks were unchanged.\\
+\addlinespace
+Wording & A sentence in a reworded selection task permits a loose reading of chained requirements. & This affects one family in the rewording analysis. The primary comparison used the original wording.\\
+\addlinespace
+Execution & Eight interrupted attempts were reissued. Five Sonnet calls on four tasks generated a second request within the client. & No safety stop was recorded. Omitting the four tasks gave a ratio of 1.56 [1.22, 2.25] at the lowest effort setting.\\
+\addlinespace
+Assessment & The protocol assigned the reading of twenty recurrent errors to the author. The author delegated it to a language-model agent, which judged no task ambiguous. & The author did not assess the cases independently. All primary counts retain the original keys. We quantified sensitivity to alternative scoring below.\\
+\addlinespace
+Data access & We withheld the planned per-attempt files until the release scope and reuse terms are settled. The supplement provides outcome-level replay only. & Independent rescoring and verification of all client costs require the underlying records.\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Protocol departures and their implications.} The exclusion analysis uses the smallest retained cell size, eleven, for a finite-cell factor of $\sqrt{11/10}$. It carries no separate decision.}
+\label{tab:departures}
+\end{table}
+
+\paragraph{Recurrent errors.}
+We ranked task--answer pairs that matched neither a designed shortcut nor a single-constraint omission, breaking ties by task identifier and answer. Seven of twelve pairs tied at four occurrences entered the top twenty. Of 112 occurrences across the thirteen blind solves per task, 50 concerned routing, 30 selection, 16 assignment and 16 path counting. Automated checks found sixteen feasible but suboptimal values and four miscounts. Of 25 candidates with those values, blind agreement accepted 15 and review 17.
+
+\paragraph{Scoring sensitivity.}
+Omitting all twenty tasks left 14 errors in 359 blind matches and 37 in 415 review matches. The ratio of positive likelihood ratios at the lowest effort setting rose to 2.26. Crediting each repeated value alongside the key with matches fixed gave 14 errors in 383 and 40 in 455 accepts, and a ratio of 2.18. Across all $2^{20}$ subsets the range was 1.49 to 2.47 under omission and 1.48 to 2.36 under additional credit. The minimizing credit set changed seven candidates on five tasks. Holding that selected set fixed gave a nominal interval of [1.12, 2.21] at factor 1.10. It excludes selection uncertainty and cannot adjudicate ambiguity.
+
+\subsection{A repeated routing error}\label{app:route}
+Figure~\ref{fig:route} uses the size-3 task in block three, chosen retrospectively. Among errors matching neither a designed shortcut nor a single-constraint ablation, 159 recurred most often. Haiku and Sonnet each returned 159 in all five blind solves. All three from Opus returned 153. Each review retained the initial answer.
+
+\paragraph{Instance.}
+Minimize cost from P10 to P20 via P03 with at most three tolls. Each edge below lists its endpoints without the P prefix and its cost. An asterisk marks a toll road. Edges are undirected. Each traversal counts separately.
+
+\begingroup\small
+\begin{verbatim}
+01-03 25*    01-11 31     01-15 24     02-09 27     02-16 23
+02-17 20     02-19 41     03-07 40     03-12 38     03-13 24*
+03-18 14*    04-05 19     04-18 10*    04-21 24     04-23 13*
+04-24  9*    04-26 18*    05-07 24*    05-18 18     05-23 13*
+05-24 16*    05-26 37     06-07 20*    06-09 14     06-15 16
+06-16 25     06-17 16*    06-22 14     06-24 17*    07-09 29*
+07-21 33     07-24 17     08-10 14     08-23  9*    08-26 14
+09-14 24     09-15 28     09-22  6*    10-12 26*    10-23 42
+11-21 16     12-21 20*    12-23 22     12-26 27     13-22 20
+13-24 37     14-16 19     14-25 29     15-24 18*    16-17 40
+16-25 34     17-19  8     17-20 21     18-23 15     18-26 22
+19-20  7     20-25 27     21-24 26     22-25 25*
+\end{verbatim}
+\endgroup
+
+\paragraph{Feasibility.}
+The prefix P10, P12, P03, P13, P22, P06, P17 costs $26+38+24+20+14+16=138$ and uses three tolls. Continuing directly to P20 adds 21. Going via P19 adds 15. Both options are toll-free. A prefix via P08, P26 and P18 instead of P12 also reaches P03 at the same cost and toll count.
+
+\paragraph{Optimality.}
+For each allowance $b$, find the shortest path to P03 with at most $b$ tolls and from P03 to P20 with at most $3-b$. A search over (node, tolls used) gives
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$b$ & P10 to P03 & P03 to P20 & Total\\
+\midrule
+0 & 93 & 89 & 182 \\
+1 & 64 & 89 & 153 \\
+2 & 52 & 131 & 183 \\
+3 & 52 & 204 & 256 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Every feasible route splits at P03 under some allowance. Conversely, each pair of minimizing legs can be concatenated. The least total is therefore 153.
+\section{Robustness of the comparison}\label{app:robust}
+\subsection{Which solve supplied the candidate?}
+S1 started first among a model's blind solves in 163 of 648 cases. In Table~\ref{tab:slots}, each Cochran $Q$ test asks whether the accuracy of any slot differs within one model. The more focused comparison of S1 with all remaining solves asks a different question and combines the three models.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Model & S1 & S2 & S3 & S4 & S5 & $Q$ & df & $p$\\
+\midrule
+Haiku &148&161&161&162&148&6.54&4&0.162\\
+Sonnet &135&137&144&145&145&2.96&4&0.565\\
+Opus &150&161&159&--&--&2.54&2&0.280\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Correct blind solves by assigned slot.} Each column contains counts out of 216. The retrospective within-model tests use asymptotic chi-squared probabilities. Opus had three solves per task.}
+\label{tab:slots}
+\end{table}
+
+For each task we subtracted the mean accuracy of the other slots from S1 within each model and averaged over models. The deficit was 4.28 percentage points [1.43, 7.21] (retrospective two-sided sign-flip $p=0.009$, 10,000 draws). Corresponding S1 differences were $-70$ output tokens [$-165$, 28], $-63$ reasoning tokens [$-159$, 34] and $-0.31$ seconds [$-0.73$, 0.10]. These intervals provide little evidence of a systematic process difference.
+
+Keeping S1 fixed, we averaged the match indicators of eligible blind checkers before correcting the counts. These comprised all other slots for the same model and all slots of the other model. At the lowest effort setting, the ratio of positive likelihood ratios was 1.66 [1.34, 2.05]. A same-model placebo replacing review with S3 gave 1.06 [0.69, 1.70] for S2 relative to S3. Neither retrospective comparison changes the candidate.
+
+\paragraph{Prespecified subsets.}
+At the lowest effort setting the ratio was 1.51 [1.10, 2.44] in the first six blocks and 1.60 [1.07, 3.00] in the last six. Omitting one family at a time yielded 1.51 to 1.68, with the smallest lower limit rounding to 1.10. The supplement's \texttt{subsets.csv} reports all contrasts with interval factors $\sqrt{6/5}$ for halves and $\sqrt{12/11}$ for omissions. A separate odd--even comparison in \texttt{order.pdf} examines transfer of false completion rates between disjoint sets of tasks.
+
+\subsection{Retrospective measures of separation}
+Across task sizes, the positive likelihood ratios ranged from 3.8 to 8.1 for same-model blind agreement and from 2.6 to 14 for review. The high endpoint for review arose with one incorrect acceptance and a half-count correction. For other-model checks the ranges were 4.7 to 9.0 and 3.5 to 8.2, respectively.
+
+For same-model checking the ratio of negative likelihood ratios was 1.85 [1.35, 2.69], compared with 3.44 [2.54, 5.49] for other-model checking. The geometric mean of the blind-to-review diagnostic odds ratios was 0.63 [0.41, 0.99]. Differences in Youden's $J$ were 0.030 [$-0.046$, 0.107] for the same model and $-0.113$ [$-0.171$, $-0.053$] for the other model, averaging $-0.042$ [$-0.092$, 0.011]. All estimates use the corrected conditional rates in Equation~\eqref{eq:estimator}.
+
+The prespecified ranking rule averages within-model differences equally. Review increased coverage by 11.1 points [7.6, 14.7] and risk by 4.8 points [1.5, 8.0] with finite-cell widening. This is a trade-off. Pooling accepted candidates gives a 4.96-point gap, while uniform selection within matched model quotas gives 4.91 points. Both latter analyses and the per-1,000 comparison in Section~\ref{sec:decision} use unwidened percentiles.
+
+\paragraph{Retrospective weighting.}
+For each checker assignment let $a_s,b_s$ count correct and incorrect blind matches in stratum $s$ across candidate models and $c_s,d_s$ the corresponding review matches. Set $n_s=a_s+b_s+c_s+d_s$. We combined nonempty strata as
+\[
+ R_{\mathrm{MH}}=\frac{\sum_s a_s d_s/n_s}{\sum_s b_s c_s/n_s},
+\]
+then took the geometric mean over the two checker assignments. A jointly accepted candidate contributes to both rows. The paired bootstrap retains this dependence. The calculation uses no half-counts, so it changes model aggregation and the sparse-cell correction as well as the weights. It is a descriptive summary under heterogeneity.
+
+Using the reciprocal sum of inverse half-corrected cell counts as working inverse-variance weights for each size gave 1.34 [1.07, 1.73]. We recalculated weights within draws. Equal weighting of sizes 2 and 3 after pooling candidate models gave 1.39 [1.08, 1.91]. Retaining the six model pairs separately and equally weighting all three size-specific log ratios gave 1.14 [0.86, 1.69] with finite-cell widening. Pooling only sizes 1 and 2 within each pair gave 1.03 [0.69, 1.57]. The ordinal trend in Section~\ref{sec:results} is the exponential of half the difference between the log ratios at sizes 3 and 1.
+\section{Prespecified secondary analyses}\label{app:secondary}
+
+\subsection{Information shown to the checker}
+
+Table~\ref{tab:secondary} reports the seven tests in the Holm family. The checker
+effect compares the mean log positive likelihood ratio across the two rules.
+The interaction measures how much the log contrast between blind agreement and
+review changes when another model checks the candidate. The ratios for Sonnet checking Haiku, Opus checking Sonnet and Haiku
+checking Opus were 0.9 [0.5, 1.7],
+1.2 [0.8, 1.9] and
+1.9 [1.0, 4.5], respectively,
+relative to the same-model checker. The prespecified requirement of a common
+direction failed. In the calibration check, the largest rejection
+rate of any individual test under its null was 7\% in
+500 simulated studies.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{\hspace{14pt}}r@{}}
+\toprule
+Contrast & Estimate & 95\% interval & Raw $p$ & Holm $p$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Change in log positive likelihood ratio}}\\
+Other-model minus same-model checker & 0.26 & [0.003, 0.59] & 0.048 & 0.143\\
+Interaction with acceptance rule & $-$0.16 & [$-$0.66, 0.37] & 0.543 & 0.543\\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\emph{Change in the repeat-error rate $\rho$, percentage points}}\\
+H2 \quad Review minus blind agreement & 13.4 & [6.4, 20.4] & $<0.001$ & 0.002\\
+H3b \enspace Other minus same model & $-$3.3 & [$-$8.2, 1.5] & 0.195 & 0.390\\
+H3c \enspace Optimization minus other families & 12.7 & [3.3, 22.6] & 0.007 & 0.026\\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\emph{Change in returned accuracy, percentage points}}\\
+H4a \enspace Third solve minus interpolation & 2.7 & [2.1, 3.4] & $<0.001$ & 0.001\\
+H5 \quad Adjudication minus tie-break & 23.2 & [16.9, 29.4] & $<0.001$ & $<0.001$\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Prespecified secondary contrasts.} All intervals use the finite-cell correction $\sqrt{12/11}$. H2, H3b and H5 use task-level sign flips. The other tests use two-sided bootstrap probabilities with the same correction. Only the $p$-values in the last column adjust for multiplicity.}
+\label{tab:secondary}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Among incorrect candidates, average acceptance rises from 13.3 percent for blind agreement to 17.3 percent for answer-only review and 26.7 percent for full review. Among correct candidates the corresponding rates are 81.6, 88.9 and 91.9 percent.}]{figures/ladder.pdf}
+\caption{\textbf{Review increased acceptance of both correct and incorrect candidates.} Prespecified same-model comparisons average the three models equally. Bars give marginal 95\% task-bootstrap intervals with the finite-cell correction.}
+\label{fig:ladder}
+\end{figure}
+
+\paragraph{Repeat errors (H2).}
+Relative to blind agreement, review increased $\rho$ by 13.4 points and
+$\alpha$ by 10.3 [6.2, 14.5] points
+(Figure~\ref{fig:ladder}). Showing the answer and adding the review instruction
+increased $\rho$ by 4.0 [$-$1.7, 9.6] points
+and $\alpha$ by 7.3 [3.3, 11.4].
+Adding the summary under the same instruction raised $\rho$ by
+9.4 [2.4, 16.2] points and $\alpha$ by
+3.0 [$-$0.6, 6.5].
+
+\subsection{Confidence and agreement (H1)}\label{app:h1detail}
+The area under the receiver operating characteristic curve (AUROC) measures how
+often a randomly chosen correct candidate scores above an incorrect one, with
+half credit for ties. H1 predicted poor discrimination by stated confidence.
+Support required all estimates below 0.65 and all upper bounds below 0.75.
+Opus refuted H1 by exceeding the prespecified 0.75 threshold for a single estimate
+(Table~\ref{tab:h1auc}). The matching share used the fraction of additional blind
+solves equal to the candidate, costing four more calls for Haiku and Sonnet
+and two for Opus.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Score & Haiku & Sonnet & Opus\\
+\midrule
+Confidence & 0.746 [0.681, 0.810] & 0.717 [0.653, 0.778] & 0.781 [0.720, 0.837]\\
+\quad Size 1 & 0.759 [0.621, 0.878] & 0.691 [0.527, 0.840] & 0.911 [0.843, 0.970]\\
+\quad Size 2 & 0.641 [0.478, 0.790] & 0.523 [0.397, 0.648] & 0.649 [0.514, 0.780]\\
+\quad Size 3 & 0.682 [0.559, 0.799] & 0.675 [0.549, 0.795] & 0.694 [0.572, 0.810]\\
+\addlinespace[2pt]
+Matching share & 0.959 [0.929, 0.983] & 0.939 [0.906, 0.966] & 0.915 [0.874, 0.950]\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Prespecified discrimination estimates.} Each model contributes 216 tasks, 72 per size. Brackets give finite-cell 95\% task-bootstrap intervals. At size~1, Sonnet and Opus each had one resample with no errors. We used the remaining 9,999 for each.}
+\label{tab:h1auc}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Three model panels show the risk at observed cutoffs of stated confidence and the share of other blind solves matching S1. Complete agreement leaves one error among 83 accepts for Haiku, one among 72 for Sonnet and three among 116 for Opus.}]{figures/h1-risk-coverage.pdf}
+\caption{\textbf{Risk at observed thresholds.} Each point uses a distinct observed score as a cutoff, accepting candidates at or above it. The prespecified curves show point estimates. At full agreement, errors numbered 1 of 83 for Haiku, 1 of 72 for Sonnet and 3 of 116 for Opus.}
+\label{fig:h1curves}
+\end{figure}
+
+Among six prespecified confidence cutoffs, 0.80 came closest to the coverage of
+blind agreement in every model (Figure~\ref{fig:h1curves}). In Haiku, Sonnet
+and Opus order, $\alpha$ was 74\%, 81\% and
+74\%, $\rho$ was 43\%, 53\% and
+41\%, and the positive likelihood ratios were 1.7,
+1.5 and 1.8. At 0.90, errors numbered
+3 of 50, 7 of
+57 and 0 of 30.
+Even under independent binomial sampling the one-sided 95\% upper bound on
+Opus risk would be $1-0.05^{1/30}=9.5\%$.
+
+\subsection{Coincident errors (H3)}\label{sec:coincide}
+\paragraph{Shared task difficulty (H3a).}
+Across all pairs of blind solves, the observed probability of two errors on one task
+was 12.6\%, 20.1\% and 15.0\% for Haiku,
+Sonnet and Opus. The squared marginal error rates were 7.7\%,
+12.0\% and 7.5\%. To isolate variation within each
+family and size, we subtracted the mean product of error shares on distinct
+tasks in that cell from the same-task rate, then averaged over cells. We excluded pairs of
+bootstrap copies of the same task from the distinct-task calculation. The within-cell excesses were
+3.0 [1.7, 4.6],
+3.8 [2.4, 5.4] and
+4.1 [1.9, 6.4] points.
+The remaining between-cell components were 1.88, 4.29 and 3.31 points.
+Both components can arise from variation in task difficulty.
+
+\paragraph{Changing the checker (H3b).}
+Across all blind pairs of the same model, two incorrect answers matched
+30\%, 26\% and
+23\% of the time. Table~\ref{tab:pairs} separates the
+two factors of $\rho$ for the designated pairs. Changing the checker can
+reduce $\rho$ simply because the checker makes fewer errors on the same tasks.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Checker error} & \multicolumn{2}{c}{Exact match} & \multicolumn{2}{c}{Repeat error}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Candidate $\to$ checker & Other & Same & Other & Same & Other & Same\\
+\midrule
+Haiku $\to$ Sonnet & 50 & 47 & 24 & 25 & 12 & 12\\
+Sonnet $\to$ Opus & 42 & 58 & 29 & 28 & 12 & 16\\
+Opus $\to$ Haiku & 41 & 47 & 15 & 26 & 6 & 12\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Prespecified blind comparisons, in percent.} Checker error conditions on an incorrect candidate. Exact match conditions on both solves being incorrect. Their product gives the repeat-error rate before rounding. \emph{Other} uses the indicated checker, larger in the first two rows and smaller in the third. \emph{Same} uses the candidate model's second blind solve.}
+\label{tab:pairs}
+\end{table}
+
+\paragraph{Designed shortcuts (H3c).}
+In selection, assignment and routing, the mean share of repeated incorrect answers matching the intended shortcut was 2.6\% across models. The other 97.4\% also differed from all answers obtained by omitting one constraint.
+The prespecified minimum was 50\%, so the manipulation failed. The
+12.7-point increase in $\rho$ in Table~\ref{tab:secondary} describes
+these three optimization families relative to the other three.
+Using all ordered pairs gave 11.5 [5.4,
+17.7] points. We cannot attribute this gap to the shortcut.
+
+\subsection{Voting and adjudication}\label{sec:policies}
+
+\paragraph{Acceptance in designated order.}
+Figure~\ref{fig:gates} compares policies at their observed coverage.
+Checking two solutions within a single response accepted 93\%
+[90, 96] of incorrect final answers and 97\%
+of correct ones. With a reworded blind solve for Haiku and Sonnet, the corresponding
+rates were 8\% [4, 13] and 77\%.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Policy coverage and risk averaged over models in the designated order. Blind agreement has 59.1 percent coverage and 7.7 percent mean risk, compared with 70.2 percent and 12.5 percent for review. Reworded and higher-effort checks include only Haiku and Sonnet.}]{figures/risk-coverage.pdf}
+\caption{\textbf{Coverage and risk in designated order.} Prespecified descriptive estimates average models or directed pairs equally. Bars give marginal 95\% finite-cell intervals. Rewording, five-solve policies and higher-effort checks use Haiku and Sonnet. Confidence cutoffs 0.99 and 1.00 accepted nothing. At 0.95, all 20 accepted candidates were correct, so the empirical bootstrap cannot quantify the upper tail of risk.}
+\label{fig:gates}
+\end{figure}
+
+\paragraph{Voting (H4).}
+We averaged every ordering of five blind solves for Haiku and Sonnet.
+Blind agreement accepted 58\% of candidates.
+A third solve on disagreement raised coverage to 82\%
+by accepting a match to either prior answer. Stopping at the first repeat
+within five solves covered 96\%. Requiring at least
+three votes out of five covered 80\%. False completion,
+as a fraction of all candidates, was 4.5\%,
+10.7\%, 16.2\% and 8.1\%,
+respectively (H4c). Without the required votes, these rules returned the
+candidate, except that majority voting returned the most frequent answer,
+breaking ties by first occurrence.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth,
+  alt={Each model panel shows calls, list price and returned accuracy. One higher-effort solve achieves 96.8, 83.3 and 92.6 percent accuracy on Haiku, Sonnet and Opus. Low-effort single solves averaged over solve orders reach 72.2, 65.4 and 72.5 percent.}]{figures/accuracy-budget.pdf}
+\caption{\textbf{Accuracy of returned answers by cost and calls.} These prespecified comparisons use 216 tasks per model. Low-effort estimates average all orders of the available blind solves. Higher effort uses designated order. Bars give 95\% finite-cell intervals. H4 uses the mean for Haiku and Sonnet. Prices are USD per 1,000 tasks.}
+\label{fig:budget}
+\end{figure}
+
+\paragraph{Gains from voting.}
+Five-way majority voting improved returned accuracy over one solve by
+11.5 [9.5, 13.6] points, meeting the precondition
+for H4 (Figure~\ref{fig:budget}). At 2.4 calls on average,
+using a third solve on disagreement gained 6.8 points.
+Linear interpolation between one and five solves predicted 4.1
+points at that budget (H4a). The policy retained 59\%
+[52, 67] of the gain, losing 4.7
+[3.3, 6.2] points (H4b). The upper loss bound had to
+fall below both five points and half the lower bound on the five-solve gain.
+It exceeded both thresholds.
+
+\paragraph{Disagreements (H5).}
+If adjudication behaved like a fresh blind solve, we expected about 300 disagreements and a 9.4-point interval width. Adjudication outperformed the third-solve tie-break on 265 disagreements
+by 23.2 points on average across models. Its interval lay above zero,
+meeting the prespecified criterion. Accuracy for adjudication was
+80\%, 80\% and 74\% for Haiku,
+Sonnet and Opus, compared with 51\%, 54\% and
+60\% for the tie-break. On the 120 disagreements
+in optimization families, choosing the better reported objective value was
+56\% accurate, compared with 72\% for adjudication.
+This subgroup comparison was descriptive.
+\section{Selection among matches}\label{app:coverage}
+The coverage comparisons are retrospective. Within each group we computed the smaller of the two match counts, $m$. For fraction $f$, each rule kept its $\lfloor fm\rfloor$ highest-ranked matches. If $k$ of $n$ tied candidates filled the last places and $e$ were incorrect, their expected contribution was $ke/n$. We pooled these expected counts over groups. The entire calculation, including new quotas, was repeated within each bootstrap draw. Table~\ref{tab:quotas} reports the six variants at $f=1$.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Quota group & Selection & Kept & Blind errors & Review errors & Risk gap [95\% interval]\\
+\midrule
+Model & Uniform &383&29.00&47.80&4.91 [1.81, 8.02]\\
+& S1 score &383&29.00&27.84&$-0.30$ [$-2.89$, 2.51]\\
+& Checker score &383&29.00&29.02&0.00 [$-2.70$, 2.77]\\
+\addlinespace
+Model, family & Uniform &372&28.22&34.05&1.57 [$-1.08$, 3.54]\\
+and size & S1 score &372&28.88&28.80&$-0.02$ [$-2.45$, 2.34]\\
+& Checker score &372&28.67&30.83&0.58 [$-2.28$, 2.50]\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Risk under six matched selection rules.} Kept counts apply to each rule. The risk difference subtracts blind agreement from review in percentage points. Retrospective paired percentile intervals average over ties.}
+\label{tab:quotas}
+\end{table}
+
+\paragraph{Dependence on ties.}
+At the common model quotas, review took three of ten, fourteen of 22 and fifteen of eighteen matches at the threshold of 0.80. The three groups contained four, six and six errors. For each group the fewest and most errors selectable are $\max(0,k+e-n)$ and $\min(k,e)$. Adding the 19 errors above threshold gives the range 22 to 34. Raw scores determined those cutoffs. Ranks preserving all ties suffice to reconstruct the selections in the supplement.
+
+\paragraph{The common range of the curves.}
+At 40\%, 50\%, 60\%, 80\% and 100\% of the per-model quotas, the numbers retained were 152, 191, 228, 305 and 383. The corresponding risk differences were $-2.20$, $-2.71$, $-2.63$, $-0.89$ and $+0.005$ points. These fractions refer to the available matches, while Figure~\ref{fig:matched} measures coverage among all 648 candidates. For the simultaneous band we computed the largest absolute deviation of each resampled gap from its observed value over the 100 fractions from 0.01 to 1 in steps of 0.01. Its 95th percentile was 3.69 points, exceeding the largest absolute observed gap of 2.83 points. This unstudentized check is descriptive and uses the same data that motivated the comparison.
+\section{Alternative uses of a third call}\label{app:correction}
+\paragraph{After disagreement.}
+Among 83 disagreements for Haiku, 100 for Sonnet and 82 for Opus, we compared the adjudicator with rules that choose among existing solves (Table~\ref{tab:h5alternatives}). We averaged the three model rates equally. A third-answer fallback after three distinct answers is equivalent to returning the third answer directly on disagreements. For equal confidence, the earlier slot breaks the tie.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Rule & Extra calls & Accuracy & Gain, points \\
+\midrule
+Highest score, first two & 0 & 36.0\% & 42.0 [35.3, 48.9] \\
+Third solve directly & 1 & 53.0\% & 25.0 [18.2, 31.7] \\
+Vote, else first & 1 & 54.8\% & 23.2 [17.2, 29.3] \\
+Vote, else second & 1 & 52.4\% & 25.5 [19.5, 31.5] \\
+Vote, else highest confidence & 1 & 56.4\% & 21.6 [15.3, 27.9] \\
+Highest score, all three & 1 & 39.7\% & 38.3 [31.4, 45.2] \\
+Adjudication & 1 & 78.0\% & -- \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Choice of tie-break on disagreements.} Retrospective differences subtract the indicated accuracy from adjudication accuracy and use 95\% paired percentiles. The prespecified comparison uses the wider finite-cell interval [16.9, 29.4].}
+\label{tab:h5alternatives}
+\end{table}
+
+We also replayed alternative calls on those same disagreements (Table~\ref{tab:alternativecalls}). The review conditions could correct S1 without seeing S2. The higher-effort solve saw only the task. Only the adjudicator saw both candidates. Its mean cost was USD 0.0326 per call against USD 0.0285 for a third blind solve. The higher-effort solve used 9,192 output tokens per disagreement compared with 4,344 for adjudication.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Additional call & Correct & Accuracy & Gain over adjudication & USD per call\\
+\midrule
+Answer-only review & 176 & 66.09 & $-11.88$ [$-17.99$, $-5.82$] & 0.03377\\
+Review of S1 & 172 & 64.82 & $-13.15$ [$-19.01$, $-7.32$] & 0.03349\\
+Adjudication & 207 & 77.97 & --- & 0.03258\\
+Higher-effort solve & 227 & 86.32 & $+8.35$ [3.05, 13.60] & 0.05096\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Alternative uses of one call after disagreement.} Counts pool the three models. Accuracy (\%) averages the three model rates equally. Gains are paired differences in percentage points relative to adjudication, with 95\% retrospective percentile intervals. Cost averages over the 265 additional calls.}
+\label{tab:alternativecalls}
+\end{table}
+
+Of 81 disagreements with two incorrect initial answers, the higher-effort solve recovered 60. Using higher effort only after disagreement yielded 581 correct returns at USD 70.01 per 1,000 tasks. Starting with higher effort gave 589 at USD 39.74.
+
+\paragraph{After agreement.}
+The two rules in Table~\ref{tab:equalcall} withheld the candidate on a disagreement and otherwise required the third answer to match S1. Neither third call saw S2. The average was $2+383/648$ calls per candidate. Seven of the 43 candidates accepted only with review were incorrect, as were four of the 21 accepted only with S3.
+
+\begin{table}[!htbp]\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Final call & Errors / accepts & Coverage & Risk & Added USD \\
+\midrule
+Review & 13 / 345 & 53.24 [49.85, 56.64] & 3.77 [1.71, 6.14] & 39.25 [38.07, 40.45] \\
+Blind  & 10 / 323 & 49.85 [46.14, 53.70] & 3.10 [1.23, 5.33] & 37.50 [36.34, 38.71] \\
+\midrule
+Difference & -- & 3.40 [1.23, 5.56] & 0.67 [$-1.06$, 2.48] & 1.75 [1.37, 2.09] \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{A third check after agreement.} Retrospective replay. Pooled coverage and error among accepted candidates in percent,
+cost per 1,000 initial candidates after S1. Differences subtract blind from review,
+in percentage points or dollars. Brackets give paired, unadjusted 95\% bootstrap
+percentile intervals.}\label{tab:equalcall}
+\end{table}
+\section{Costs and family transfer}\label{app:resources}
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Totals} & \multicolumn{3}{c}{Tokens per task} & \multicolumn{2}{c}{USD} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Policy & Calls & Requests & Input & Net & Output & \shortstack{per 1,000\\tasks} & \shortstack{per error\\caught} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Haiku, Sonnet and Opus (648 model--task pairs)}} \\
+One solve & 648 & 649 & 2,443 & 454 & 3,200 & 24.36 & -- \\
+In-call double-check & 648 & 649 & 2,557 & 567 & 3,804 & 29.72 & 0.290 \\
+Blind agreement & 1,296 & 1,298 & 4,887 & 907 & 6,490 & 49.17 & 0.086 \\
+Answer-only review & 1,296 & 1,297 & 4,937 & 961 & 6,760 & 52.91 & 0.104 \\
+Review & 1,296 & 1,297 & 5,021 & 1,045 & 6,670 & 52.49 & 0.115 \\
+Other-model blind & 1,296 & 1,298 & 4,887 & 907 & 6,400 & 48.71 & 0.082 \\
+Other-model review & 1,296 & 1,298 & 5,026 & 1,046 & 6,745 & 52.77 & 0.106 \\
+Agree or a third & 1,561 & 1,563 & 5,884 & 1,093 & 8,153 & 60.82 & -- \\
+Agree or adjudicate & 1,561 & 1,563 & 5,982 & 1,190 & 8,266 & 62.50 & -- \\
+One solve, high & 648 & 648 & 2,440 & 453 & 6,841 & 39.74 & -- \\
+\addlinespace[4pt]
+\multicolumn{8}{@{}l}{\emph{Haiku and Sonnet only (432 model--task pairs)}} \\
+Reworded blind solve & 864 & 865 & 4,907 & 943 & 8,026 & 28.98 & 0.049 \\
+First to two & 1,164 & 1,166 & 6,580 & 1,237 & 11,521 & 39.89 & -- \\
+Majority of five & 2,160 & 2,162 & 12,236 & 2,327 & 19,699 & 67.56 & -- \\
+Blind agreement, high & 864 & 864 & 4,890 & 930 & 17,665 & 43.00 & 0.252 \\
+Review, high & 864 & 865 & 5,053 & 1,088 & 17,345 & 45.64 & 0.290 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Resource use in the assigned solve order.} Prespecified descriptive accounting. Estimates per
+1,000 tasks include the initial solve and all calls used by the policy.
+Confidence thresholds use the same resources as one low-effort solve.
+High denotes the higher effort setting. Each model--task pair has equal
+weight within a panel.}
+\label{tab:resources}
+\end{table}
+
+The 7,609 completed calls generated 7,614 model requests. The client reported USD 194.52 at list prices, the sum of \texttt{total\_cost\_usd} across completed calls. This estimate excludes the eight interrupted attempts. Table~\ref{tab:resources}
+reuses calls across policies, so the rows cannot be added. Input includes
+cache reads and writes. Net input subtracts the median overhead
+per request measured on an empty task before the run (1,989, 1,971 and
+2,000 tokens for Haiku, Sonnet and Opus, respectively). Output includes reported
+reasoning tokens.
+
+Cost per error caught divides the added cost over a single solve at the
+same effort by the number of incorrect candidates withheld. For example,
+blind agreement withheld
+186 of the 215 incorrect first answers at an added cost of USD 16.08.
+This measure assigns no penalty to withholding correct answers. For the
+in-call check, errors refer to its own final answers. Dashes mark policies
+outside this comparison.
+
+Table~\ref{tab:decision} separates false completions and withheld candidates. At USD 5 per false completion and USD 1 per withheld candidate, blind agreement cost an estimated USD 5.28 less per 1,000 candidates than answer-only review, with a wide interval for the difference [$-77.74$, 68.43].
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Outcomes among 648 candidates} & \shortstack{Added USD\\per 1,000} \\
+\cmidrule(lr){2-4}
+Rule & Correct accepts & Incorrect accepts & Withheld & \\
+\midrule
+Direct & 433 & 215 & 0 & 0.00 \\
+Confidence $\geq 0.50$ & 430 & 197 & 21 & 0.00 \\
+Confidence $\geq 0.80$ & 330 & 99 & 219 & 0.00 \\
+Confidence $\geq 0.90$ & 127 & 10 & 511 & 0.00 \\
+Confidence $\geq 0.95$ & 20 & 0 & 628 & 0.00 \\
+Blind agreement & 354 & 29 & 265 & 24.81 \\
+Answer-only review & 385 & 37 & 226 & 28.55 \\
+Review & 398 & 57 & 193 & 28.13 \\
+Always withhold & 0 & 0 & 648 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Costs for the common candidate.} Retrospective accounting. Costs exclude
+the initial call, which is shared by the rules, and use the list-price rates
+recorded during the experiment. Thresholds of 0.99 and 1.00 accepted nothing.
+The zero errors at confidence 0.95 come from only 20 accepted candidates.}
+\label{tab:decision}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Blind} & \multicolumn{2}{c}{Answer-only} & \multicolumn{2}{c}{Review} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & Obs. & Pred. & Obs. & Pred. & Obs. & Pred. \\
+\midrule
+Assignment & 7.5 & 6.0 & 8.9 & 6.7 & 12.4 & 9.6 \\
+Count & 5.5 & 10.9 & 6.8 & 12.6 & 5.5 & 17.6 \\
+Paths & 5.6 & 10.6 & 5.4 & 12.3 & 10.6 & 16.9 \\
+Routing & 11.8 & 3.7 & 10.1 & 4.7 & 11.6 & 7.1 \\
+Schedule & 2.9 & 5.4 & 2.8 & 6.3 & 5.6 & 8.6 \\
+Selection & 11.5 & 13.4 & 17.9 & 13.8 & 26.6 & 17.9 \\
+\midrule
+All families & 7.6 & 7.8 & 8.8 & 8.9 & 12.5 & 12.4 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Risk by held-out family.} Retrospective percentages observed and predicted among matches. Predictions use the measured error rate in the target family and positive likelihood ratios from the five other families, weighting models by target acceptance counts.}
+\label{tab:familytransfer}
+\end{table}
+
+\paragraph{Prediction by family.}
+The mean absolute deviations across families were 4.1, 4.6 and 6.2 points for blind agreement, answer-only review and full review (Table~\ref{tab:familytransfer}). Observed minus predicted risk for blind agreement on routing was 8.0 points [2.1, 14.2]. For review it was 8.7 [1.6, 15.6] on selection and $-12.1$ [$-19.2$, $-5.2$] on counting. These 95\% paired percentile intervals describe variation within the six families.
+
+\paragraph{Choosing policies by family.}
+We separately chose the minimum-loss rule for each model on the other five families using the menu in Table~\ref{tab:decision}. With penalties of USD 10 per false completion and USD 1 per withholding, the choices cost USD 994.47 per 1,000 held-out candidates, versus USD 881.29 for fixed blind agreement. Including the initial call and allowing a higher-effort solve or withholding before any call changed the comparison to USD 890.79 versus 905.65. This retrospective exercise reused highly overlapping training sets.
+\section{Reproducing the estimates}\label{app:reproduce}
+The main comparisons use the 648 rows of \texttt{anc/outcomes.csv} in family, size, task and model order. All three model rows for a task travel together in resampling. The supplement includes expected outputs and text descriptions of every figure. The files \texttt{rates.csv}, \texttt{policies.csv} and \texttt{lr\_ranges.csv} give all six directed blind comparisons, designated-order policy results and size-specific ratios.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \texttt{replay.py} reproduces the main estimates, the curves, nine contrasts per subset and the interval checks. The file \texttt{policy.csv} adds token and timing outcomes.
+\item \texttt{recurrent.py} requires \texttt{recurrent.csv} because the outcome ledger alone cannot identify which incorrect integer recurred.
+\item \texttt{intervals.py} runs the nested bootstrap. The separate program \texttt{recalibrate.py} uses documented development inputs and verifies the evaluation inputs against the ledger.
+\end{itemize}
+
+The primary stream uses PCG64 seeded at 20261110. We reshaped unsigned integers by stratum, draw and position and reduced them modulo cell size. For retrospective quotas and paired comparisons we sampled with replacement using seed 20261210 in the order selection, assignment, routing, scheduling, counting sets and counting paths, then increasing size. Family transfer restarted PCG64 at 20261210 and drew multinomial counts of twelve equally likely tasks per cell in replicate, CSV family and size order. Each draw refitted all six folds.
+
+Reconstruction from the original records reproduced the two outcome files byte for byte, including the tie-break on 265 disagreements. We also verified 7,617 prompt hashes, both task and key files and both solver results for all 432 wordings. Independent rescoring, confidence thresholds, full voting results and some resource and development summaries require additional records.
+\FloatBarrier
+\section{Source-code inventory}\label{app:inventory}
+We examined 22 open-source projects to identify code paths that terminate a run or check an answer (Table~\ref{tab:landscape}). These include OpenHands, SWE-agent, AutoGen, NeMo Guardrails, DSPy, ADAS and Harness$^2$ \citep{wang2025openhands,yang2024sweagent,wu2023autogen,rebedea2023nemo,khattab2023dspy,hu2024adas,xu2026harness}. Language-model agents recorded file and line references. A second pass confirmed 150 of 174 claims and corrected 24.
+
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Project & Commit & \shortstack{Own\\finish} & \shortstack{Schema\\or rule} & \shortstack{Model shown\\the answer} & Vote & Tests & \shortstack{Blind\\solve} \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Coding agents}} \\
+\quad OpenHands & \texttt{46f20ab} & $\bullet$ & $\circ$ & $\circ$ & -- & -- & -- \\
+\quad SWE-agent & \texttt{3ea751c} & $\bullet$ & $\bullet$ & $\bullet$ & $\circ$ & -- & -- \\
+\quad Aider & \texttt{5dc9490} & $\bullet$ & $\bullet$ & $\circ$ & -- & $\circ$ & -- \\
+\quad gptme & \texttt{06c1504} & $\bullet$ & $\circ$ & $\circ$ & -- & $\circ$ & -- \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\emph{Command-line agents}} \\
+\quad Codex CLI & \texttt{347143f} & $\bullet$ & $\circ$ & $\circ$ & -- & -- & -- \\
+\quad Gemini CLI & \texttt{4ed06ed} & $\bullet$ & $\bullet$ & $\circ$ & -- & -- & -- \\
+\quad goose & \texttt{2365bc5} & $\bullet$ & $\circ$ & $\circ$ & -- & $\circ$ & -- \\
+\quad Hermes Agent & \texttt{18a7165} & $\bullet$ & $\circ$ & $\circ$ & -- & $\circ$ & -- \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\emph{Agent frameworks}} \\
+\quad AutoGen & \texttt{8390985} & $\bullet$ & $\circ$ & $\bullet$ & $\circ$ & $\circ$ & -- \\
+\quad LangGraph & \texttt{3183e90} & $\bullet$ & $\circ$ & $\circ$ & -- & -- & -- \\
+\quad crewAI & \texttt{d7dfa0e} & $\bullet$ & $\circ$ & $\circ$ & -- & -- & -- \\
+\quad smolagents & \texttt{96f33fa} & $\bullet$ & $\bullet$ & -- & -- & $\bullet$ & -- \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\emph{Validation libraries}} \\
+\quad instructor & \texttt{cda01b2} & $\circ$ & $\bullet$ & $\circ$ & -- & -- & -- \\
+\quad Guardrails AI & \texttt{06d0ff2} & $\bullet$ & $\circ$ & -- & -- & -- & -- \\
+\quad NeMo Guardrails & \texttt{5d7f4c1} & $\bullet$ & -- & $\circ$ & -- & -- & $\circ$ \\
+\quad DSPy & \texttt{2c07ebb} & $\bullet$ & $\bullet$ & $\circ$ & $\circ$ & -- & -- \\
+\quad Inspect AI & \texttt{f72aaad} & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & -- & -- \\
+\addlinespace[3pt]
+\multicolumn{8}{@{}l}{\emph{Research harnesses and other agents}} \\
+\quad Harness$^2$ & \texttt{6868817} & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & -- & -- \\
+\quad Strands Agents & \texttt{46cbb8c} & $\bullet$ & $\circ$ & $\circ$ & -- & -- & -- \\
+\quad ADAS & \texttt{2702bee} & -- & -- & $\bullet$ & $\circ$ & $\bullet$ & -- \\
+\quad AutoGPT & \texttt{ac4e888} & $\bullet$ & $\circ$ & $\circ$ & $\circ$ & -- & -- \\
+\quad OpenClaw & \texttt{ea4697c} & $\bullet$ & $\bullet$ & $\bullet$ & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Completion mechanisms in 22 selected projects.} Retrospective inventory at source revisions
+(13 November 2026). $\bullet$ denotes a default path, $\circ$ an option, and a dash indicates no entry
+by the inventory. Own finish indicates a model return, submission or finish. Schema or rule indicates fixed validation. Model review uses the answer or transcript. Votes select among attempts. Tests check execution. A blind solve samples from the task alone. Categories can coexist on different
+execution paths. OpenHands' corroborating termination path was inspected in its
+software-agent SDK snapshot.}
+\label{tab:landscape}
+\end{table}
+
+Twenty projects had a default path ending on model return or submission. A separate orchestrator, a validator or downstream scoring can still intervene. This sample cannot estimate how often deployed systems use each check.
+
+For example, OpenHands distinguishes completion from interruption \citep{openhands2026goal}. Strands can return its last answer upon exhausting attempts \citep{strands2026goalloop}. Inspect AI can try inexpensive checks before other scoring \citep{inspect2026cascade}. DSPy can return the highest-scoring candidate even if none reaches the threshold \citep{dspy2026bestofn}.
+\end{document}

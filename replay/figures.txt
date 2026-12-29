@@ -1,0 +1,29 @@
+Figure 1. The blind solve sees only the task. Review sees the task, S1 candidate and summary. Both require a match to accept. On a blind disagreement the harness can adjudicate or request a third blind solve. Among 648 same-model candidates the groups accepted by both, blind alone, review alone and neither contained 13 of 345, 16 of 38, 44 of 110 and 142 of 155 errors, respectively.
+
+Figure 2. Six schematic sketches of the task families: selection within a budget, assignment of workers to jobs, routing with few tolls, scheduling with a small crew, counting allowed sets and counting routes.
+
+Figure 3. Two grids of 648 squares. Blind agreement accepts 354 correct and 29 wrong candidates and withholds 79 correct and 186 wrong. Review accepts 398 correct and 57 wrong and withholds 35 correct and 158 wrong.
+
+Figure 4. Blind-to-review ratios of positive likelihood ratios. At the lowest effort setting the pooled estimate is 1.59, decision interval 1.21 to 2.35. Sizes 1 to 3 give 0.79, 0.98 and 1.95. Only the last excludes one. Retrospective stratification by size gives 1.38, or 1.19 by family and size with an interval including one.
+
+Figure 5. Counts by family and size. Of 215 wrong candidates, blind agreement accepted 29 and review 57. Review accepted 14 wrong selection candidates at size 3. Blind agreement accepted seven wrong routing candidates at size 2.
+
+Figure 6. Blind agreement ends at 59.1 percent coverage with 7.6 percent risk. Ranked review has similar risk there and reaches 12.5 percent at 70.2 percent coverage. Review minus blind risk reaches about minus 2.8 points at intermediate coverage and approaches zero at the common endpoint.
+
+Figure 7. On 265 disagreements adjudication and the third-solve tie-break both answered correctly in 132 cases. Adjudication alone was correct in 75, the tie-break alone in 13, neither in 45. Adjudication recovered 42 of 81 cases where both initial solves were incorrect.
+
+Figure 8. Accuracy against list price. A higher-effort solve reaches 96.8, 83.3 and 92.6 percent for Haiku, Sonnet and Opus. Two low-effort solves with an adjudicator reach 88.4, 84.7 and 86.6 percent and cost more in each model.
+
+Figure 9. Observed minus predicted risk across six held-out families. Blind agreement on routing exceeds prediction by 8.0 points. Review on selection exceeds it by 8.7 points. On counting, review falls 12.1 points below prediction.
+
+Figure 10. Decision guide. If every task needs an answer, spend more on one solve. Otherwise prefer blind agreement when a wrong answer costs above about 2.5 times a withheld one, and review below that.
+
+Figure 11. Reaching P17 costs 138 with three tolls already used. The direct road adds 21, or going via P19 adds 8 and 7. Ten blind solves returned 159 and three returned the minimum 153.
+
+Figure 12. Among incorrect candidates, average acceptance rises from 13.3 percent for blind agreement to 17.3 percent for answer-only review and 26.7 percent for full review. Among correct candidates the corresponding rates are 81.6, 88.9 and 91.9 percent.
+
+Figure 13. Three model panels show the risk at observed cutoffs of stated confidence and the share of other blind solves matching S1. Complete agreement leaves one error among 83 accepts for Haiku, one among 72 for Sonnet and three among 116 for Opus.
+
+Figure 14. Policy coverage and risk averaged over models in the designated order. Blind agreement has 59.1 percent coverage and 7.7 percent mean risk, compared with 70.2 percent and 12.5 percent for review. Reworded and higher-effort checks include only Haiku and Sonnet.
+
+Figure 15. Each model panel shows calls, list price and returned accuracy. One higher-effort solve achieves 96.8, 83.3 and 92.6 percent accuracy on Haiku, Sonnet and Opus. Low-effort single solves averaged over solve orders reach 72.2, 65.4 and 72.5 percent.

@@ -1,0 +1,468 @@
+\begin{thebibliography}{85}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Singhi et~al.(2025)Singhi, Bansal, Hosseini, Grover, Chang, Rohrbach, and Rohrbach]{singhi2025solve}
+Nishad Singhi, Hritik Bansal, Arian Hosseini, Aditya Grover, Kai-Wei Chang, Marcus Rohrbach, and Anna Rohrbach.
+\newblock When to solve, when to verify: Compute-optimal problem solving and generative verification for {LLM} reasoning.
+\newblock In \emph{Conference on Language Modeling}, 2025.
+
+\bibitem[Zhang and Shrestha(2026)]{zhang2026review}
+Yirui Zhang and Yash~Raj Shrestha.
+\newblock Review rarely beats the stronger model: Separating verification from capability transfer in {LLM} pipelines.
+\newblock arXiv preprint arXiv:2610.15897, 2026.
+
+\bibitem[Ning et~al.(2026)Ning, Li, and Yu]{ning2026revision}
+Jingjie Ning, Xueqi Li, and Chengyu Yu.
+\newblock Revision or re-solving? {D}ecomposing second-pass gains in multi-{LLM} pipelines.
+\newblock In \emph{Conference on Language Modeling}, 2026.
+
+\bibitem[Sethi(2026)]{sethi2026consistency}
+Khushal Sethi.
+\newblock Consistency is not correction: Separating confidence, abstention, and recovery in {LLM} agents.
+\newblock arXiv preprint arXiv:2611.21651, 2026.
+
+\bibitem[El-Yaniv and Wiener(2010)]{elyaniv2010foundations}
+Ran El-Yaniv and Yair Wiener.
+\newblock On the foundations of noise-free selective classification.
+\newblock \emph{Journal of Machine Learning Research}, 11\penalty0 (53):\penalty0 1605--1641, 2010.
+\newblock URL \url{https://jmlr.org/papers/v11/el-yaniv10a.html}.
+
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017selective}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~30, 2017.
+
+\bibitem[Deeks and Altman(2004)]{deeks2004diagnostic}
+Jonathan~J. Deeks and Douglas~G. Altman.
+\newblock Diagnostic tests 4: Likelihood ratios.
+\newblock \emph{BMJ}, 329\penalty0 (7458):\penalty0 168--169, 2004.
+\newblock \doi{10.1136/bmj.329.7458.168}.
+
+\bibitem[Simel et~al.(1991)Simel, Samsa, and Matchar]{simel1991likelihood}
+David~L. Simel, Gregory~P. Samsa, and David~B. Matchar.
+\newblock Likelihood ratios with confidence: Sample size estimation for diagnostic test studies.
+\newblock \emph{Journal of Clinical Epidemiology}, 44\penalty0 (8):\penalty0 763--770, 1991.
+\newblock \doi{10.1016/0895-4356(91)90128-V}.
+
+\bibitem[Aksu(2026)]{aksu2026odds}
+Hidayet Aksu.
+\newblock Odds law: The decomposition algebra on how intelligence organizes itself to solve difficult problems reliably.
+\newblock arXiv preprint arXiv:2606.15712, 2026.
+
+\bibitem[Han(2026)]{han2026cascades}
+Jiangang Han.
+\newblock Partially correlated verifier cascades in {LLM} harnesses: Concave log-odds, polynomial reliability, and blind-spot ceilings.
+\newblock arXiv preprint arXiv:2607.13918, 2026.
+
+\bibitem[Eckhardt and Lee(1985)]{eckhardt1985theoretical}
+Dave~E. Eckhardt, Jr. and Larry~D. Lee.
+\newblock A theoretical basis for the analysis of multiversion software subject to coincident errors.
+\newblock \emph{IEEE Transactions on Software Engineering}, SE-11\penalty0 (12):\penalty0 1511--1517, 1985.
+\newblock \doi{10.1109/TSE.1985.231895}.
+
+\bibitem[Knight and Leveson(1986)]{knight1986experimental}
+John~C. Knight and Nancy~G. Leveson.
+\newblock An experimental evaluation of the assumption of independence in multiversion programming.
+\newblock \emph{IEEE Transactions on Software Engineering}, SE-12\penalty0 (1):\penalty0 96--109, 1986.
+\newblock \doi{10.1109/TSE.1986.6312924}.
+
+\bibitem[Littlewood and Miller(1989)]{littlewood1989conceptual}
+Bev Littlewood and Douglas~R. Miller.
+\newblock Conceptual modeling of coincident failures in multiversion software.
+\newblock \emph{IEEE Transactions on Software Engineering}, 15\penalty0 (12):\penalty0 1596--1614, 1989.
+\newblock \doi{10.1109/32.58771}.
+
+\bibitem[Haldane(1956)]{haldane1956estimation}
+J.~B.~S. Haldane.
+\newblock The estimation and significance of the logarithm of a ratio of frequencies.
+\newblock \emph{Annals of Human Genetics}, 20\penalty0 (4):\penalty0 309--311, 1956.
+\newblock \doi{10.1111/j.1469-1809.1955.tb01285.x}.
+
+\bibitem[Anscombe(1956)]{anscombe1956estimating}
+F.~J. Anscombe.
+\newblock On estimating binomial response relations.
+\newblock \emph{Biometrika}, 43\penalty0 (3--4):\penalty0 461--464, 1956.
+\newblock \doi{10.1093/biomet/43.3-4.461}.
+
+\bibitem[Rold{\'a}n~Nofuentes and Luna~del Castillo(2007)]{roldan2007paired}
+Jos{\'e}~Antonio Rold{\'a}n~Nofuentes and Juan de~Dios Luna~del Castillo.
+\newblock Comparison of the likelihood ratios of two binary diagnostic tests in paired designs.
+\newblock \emph{Statistics in Medicine}, 26\penalty0 (22):\penalty0 4179--4201, 2007.
+\newblock \doi{10.1002/sim.2850}.
+
+\bibitem[Leisenring et~al.(2000)Leisenring, Alonzo, and Pepe]{leisenring2000predictive}
+Wendy Leisenring, Todd Alonzo, and Margaret~Sullivan Pepe.
+\newblock Comparisons of predictive values of binary medical diagnostic tests for paired designs.
+\newblock \emph{Biometrics}, 56\penalty0 (2):\penalty0 345--351, 2000.
+\newblock \doi{10.1111/j.0006-341X.2000.00345.x}.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993bootstrap}
+Bradley Efron and Robert~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman and Hall, 1993.
+\newblock \doi{10.1007/978-1-4899-4541-9}.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6:\penalty0 65--70, 1979.
+
+\bibitem[Mantel and Haenszel(1959)]{mantel1959statistical}
+Nathan Mantel and William Haenszel.
+\newblock Statistical aspects of the analysis of data from retrospective studies of disease.
+\newblock \emph{Journal of the National Cancer Institute}, 22\penalty0 (4):\penalty0 719--748, 1959.
+\newblock \doi{10.1093/jnci/22.4.719}.
+
+\bibitem[Snell et~al.(2025)Snell, Lee, Xu, and Kumar]{snell2025scaling}
+Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar.
+\newblock Scaling {LLM} test-time compute optimally can be more effective than scaling parameters for reasoning.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Dip et~al.(2026)Dip, Zhou, and Zhang]{dip2026think}
+Sajib~Acharjee Dip, Dawei Zhou, and Liqing Zhang.
+\newblock Think again or think longer? {S}elective verification for budget-aware reasoning.
+\newblock arXiv preprint arXiv:2606.19808, 2026.
+
+\bibitem[Chow(1970)]{chow1970reject}
+C.~K. Chow.
+\newblock On optimum recognition error and reject tradeoff.
+\newblock \emph{IEEE Transactions on Information Theory}, 16\penalty0 (1):\penalty0 41--46, 1970.
+\newblock \doi{10.1109/TIT.1970.1054406}.
+
+\bibitem[Kim et~al.(2026)Kim, Lee, and Lee]{kim2026agreement}
+Minje Kim, Keeheon Lee, and Chi-Guhn Lee.
+\newblock Agreement is not truth: Characterizing and controlling consistent-but-wrong reasoning in {LLM}s.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing}, pages 14482--14521, 2026.
+\newblock \doi{10.18653/2026.emnlp-main.631}.
+
+\bibitem[Kadavath et~al.(2022)Kadavath, Conerly, Askell, Henighan, Drain, Perez, Schiefer, Hatfield-Dodds, DasSarma, Tran-Johnson, Johnston, El-Showk, Jones, Elhage, Hume, Chen, Bai, Bowman, Fort, Ganguli, Hernandez, Jacobson, Kernion, Kravec, Lovitt, Ndousse, Olsson, Ringer, Amodei, Brown, Clark, Joseph, Mann, McCandlish, Olah, and Kaplan]{kadavath2022know}
+Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan Perez, Nicholas Schiefer, Zac Hatfield-Dodds, Nova DasSarma, Eli Tran-Johnson, Scott Johnston, Sheer El-Showk, Andy Jones, Nelson Elhage, Tristan Hume, Anna Chen, Yuntao Bai, Sam Bowman, Stanislav Fort, Deep Ganguli, Danny Hernandez, Josh Jacobson, Jackson Kernion, Shauna Kravec, Liane Lovitt, Kamal Ndousse, Catherine Olsson, Sam Ringer, Dario Amodei, Tom Brown, Jack Clark, Nicholas Joseph, Ben Mann, Sam McCandlish, Chris Olah, and Jared Kaplan.
+\newblock Language models (mostly) know what they know.
+\newblock arXiv preprint arXiv:2207.05221, 2022.
+
+\bibitem[Lu et~al.(2025)Lu, Teehan, Jin, and Ren]{lu2025verification}
+Jack Lu, Ryan Teehan, Jinran Jin, and Mengye Ren.
+\newblock When does verification pay off? {A} closer look at {LLM}s as solution verifiers.
+\newblock arXiv preprint arXiv:2512.02304, 2025.
+\newblock Presented as Beyond Solving: A Closer Look at {LLM}s as Solution Verifiers at the {ICLR} 2026 Workshop on {AI} with Recursive Self-Improvement.
+
+\bibitem[Stroebl et~al.(2024)Stroebl, Kapoor, and Narayanan]{stroebl2024inference}
+Benedikt Stroebl, Sayash Kapoor, and Arvind Narayanan.
+\newblock The limits of inference scaling through resampling.
+\newblock arXiv preprint arXiv:2411.17501, 2024.
+
+\bibitem[Zhou et~al.(2026)Zhou, Xu, Zhou, Singh, Gui, and Joty]{zhou2026variation}
+Yefan Zhou, Austin Xu, Yilun Zhou, Janvijay Singh, Jiang Gui, and Shafiq Joty.
+\newblock Variation in verification: Understanding verification dynamics in large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+
+\bibitem[Sedoc et~al.(2026)Sedoc, Zhang, and Foster]{sedoc2026trust}
+Jo{\~a}o Sedoc, Baotong Zhang, and Dean Foster.
+\newblock Trust but verify: Prover-verifier deliberation for selective {LLM} prediction.
+\newblock arXiv preprint arXiv:2605.25133, 2026.
+
+\bibitem[Dhuliawala et~al.(2024)Dhuliawala, Komeili, Xu, Raileanu, Li, Celikyilmaz, and Weston]{dhuliawala2024chain}
+Shehzaad Dhuliawala, Mojtaba Komeili, Jing Xu, Roberta Raileanu, Xian Li, Asli Celikyilmaz, and Jason Weston.
+\newblock Chain-of-verification reduces hallucination in large language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2024}, pages 3563--3578, 2024.
+\newblock \doi{10.18653/v1/2024.findings-acl.212}.
+
+\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery, and Zhou]{wang2023selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed~Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language models.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Saparkhan et~al.(2026)Saparkhan, Hawasly, Parvez, and Raza]{saparkhan2026two}
+Raman Saparkhan, Majd Hawasly, Md~Rizwan Parvez, and Mohammad Raza.
+\newblock Self-consistency from only two samples: {CoT}-{PoT} ensembling for efficient {LLM} reasoning.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2026}, pages 32804--32839, 2026.
+\newblock \doi{10.18653/v1/2026.findings-acl.1642}.
+
+\bibitem[Liu(2026)]{liu2026jury}
+Ning Liu.
+\newblock {LLM}s as a jury: Cross-model consensus can outperform process reward models for {LLM} reasoning.
+\newblock arXiv preprint arXiv:2607.10139, 2026.
+
+\bibitem[Tan et~al.(2025)Tan, Sun, Liu, Su, Cao, Chen, Wang, Cai, Wang, Shen, and Cheng]{tan2025consistent}
+Hexiang Tan, Fei Sun, Sha Liu, Du~Su, Qi~Cao, Xin Chen, Jingang Wang, Xunliang Cai, Yuanzhuo Wang, Huawei Shen, and Xueqi Cheng.
+\newblock Too consistent to detect: A study of self-consistent errors in {LLM}s.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing}, pages 4755--4765, 2025.
+\newblock \doi{10.18653/v1/2025.emnlp-main.238}.
+
+\bibitem[Zhang et~al.(2026{\natexlab{a}})Zhang, Tang, Long, Tang, and Luo]{zhang2026decomposing}
+Lizhuo Zhang, Mengmeng Tang, Chenfeng Long, Xiaoyong Tang, and Xiang Luo.
+\newblock Decomposing wrong-consensus agreement in {LLM} self-consistency.
+\newblock arXiv preprint arXiv:2608.18795, 2026{\natexlab{a}}.
+
+\bibitem[Kim et~al.(2025)Kim, Garg, Peng, and Garg]{kim2025correlated}
+Elliot~Myunghoon Kim, Avi Garg, Kenny Peng, and Nikhil Garg.
+\newblock Correlated errors in large language models.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning}, volume 267 of \emph{Proceedings of Machine Learning Research}, pages 30038--30066, 2025.
+
+\bibitem[Goel et~al.(2025)Goel, Str{\"u}ber, Auzina, Chandra, Kumaraguru, Kiela, Prabhu, Bethge, and Geiping]{goel2025great}
+Shashwat Goel, Joschka Str{\"u}ber, Ilze~Amanda Auzina, Karuna~K. Chandra, Ponnurangam Kumaraguru, Douwe Kiela, Ameya Prabhu, Matthias Bethge, and Jonas Geiping.
+\newblock Great models think alike and this undermines {AI} oversight.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine Learning}, volume 267 of \emph{Proceedings of Machine Learning Research}, pages 19621--19678, 2025.
+
+\bibitem[Turkmen et~al.(2026)Turkmen, Buyukates, and Bastopcu]{turkmen2026ensemble}
+Yigit Turkmen, Baturalp Buyukates, and Melih Bastopcu.
+\newblock Don't always pick the highest-performing model: An information theoretic view of {LLM} ensemble selection.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2026.
+\newblock Poster 150011.
+
+\bibitem[Ron et~al.(2026)Ron, Baudry, and Monperrus]{ron2026nversion}
+Javier Ron, Benoit Baudry, and Martin Monperrus.
+\newblock N-version programming with coding agents.
+\newblock arXiv preprint arXiv:2606.20158, 2026.
+
+\bibitem[Nogueira et~al.(2026)Nogueira, Pattabiraman, Vieira, and Campos]{nogueira2026failure}
+Rodrigo~Pato Nogueira, Karthik Pattabiraman, Marco Vieira, and Jo{\~a}o~R. Campos.
+\newblock A systematic methodology for evaluating failure independence in {LLM}-generated code.
+\newblock arXiv preprint arXiv:2607.02808, 2026.
+
+\bibitem[Xiong et~al.(2024)Xiong, Hu, Lu, Li, Fu, He, and Hooi]{xiong2024uncertainty}
+Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie Fu, Junxian He, and Bryan Hooi.
+\newblock Can {LLM}s express their uncertainty? {A}n empirical evaluation of confidence elicitation in {LLM}s.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Huang et~al.(2024)Huang, Chen, Mishra, Zheng, Yu, Song, and Zhou]{huang2024cannot}
+Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu~Steven Zheng, Adams~Wei Yu, Xinying Song, and Denny Zhou.
+\newblock Large language models cannot self-correct reasoning yet.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Stechly et~al.(2025)Stechly, Valmeekam, and Kambhampati]{stechly2025selfverification}
+Kaya Stechly, Karthik Valmeekam, and Subbarao Kambhampati.
+\newblock On the self-verification limitations of large language models on reasoning and planning tasks.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Kamoi et~al.(2024)Kamoi, Zhang, Zhang, Han, and Zhang]{kamoi2024when}
+Ryo Kamoi, Yusen Zhang, Nan Zhang, Jiawei Han, and Rui Zhang.
+\newblock When can {LLM}s actually correct their own mistakes? {A} critical survey of self-correction of {LLM}s.
+\newblock \emph{Transactions of the Association for Computational Linguistics}, 12:\penalty0 1417--1440, 2024.
+\newblock \doi{10.1162/tacl_a_00713}.
+
+\bibitem[Xu et~al.(2024)Xu, Zhu, Zhao, Pan, Li, and Wang]{xu2024pride}
+Wenda Xu, Guanglei Zhu, Xuandong Zhao, Liangming Pan, Lei Li, and William~Yang Wang.
+\newblock Pride and prejudice: {LLM} amplifies self-bias in self-refinement.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 15474--15492, 2024.
+\newblock \doi{10.18653/v1/2024.acl-long.826}.
+
+\bibitem[Panickssery et~al.(2024)Panickssery, Bowman, and Feng]{panickssery2024evaluators}
+Arjun Panickssery, Samuel~R. Bowman, and Shi Feng.
+\newblock {LLM} evaluators recognize and favor their own generations.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+
+\bibitem[Sharma et~al.(2024)Sharma, Tong, Korbak, Duvenaud, Askell, Bowman, Durmus, Hatfield-Dodds, Johnston, Kravec, Maxwell, McCandlish, Ndousse, Rausch, Schiefer, Yan, Zhang, and Perez]{sharma2024sycophancy}
+Mrinank Sharma, Meg Tong, Tomek Korbak, David Duvenaud, Amanda Askell, Sam Bowman, Esin Durmus, Zac Hatfield-Dodds, Scott Johnston, Shauna Kravec, Timothy Maxwell, Sam McCandlish, Kamal Ndousse, Oliver Rausch, Nicholas Schiefer, Da~Yan, Miranda Zhang, and Ethan Perez.
+\newblock Towards understanding sycophancy in language models.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Hu and Qu(2026)]{hu2026conformity}
+Yibo Hu and Jiaming Qu.
+\newblock Most {LLM} conformity needs no speaker: Measuring the speaker-free floor in peer-pressure benchmarks.
+\newblock arXiv preprint arXiv:2607.05545, 2026.
+
+\bibitem[Song(2026{\natexlab{a}})]{song2026crosscontext}
+Tae-Eun Song.
+\newblock Cross-context review: Improving {LLM} output quality by separating production and review sessions.
+\newblock arXiv preprint arXiv:2603.12123, 2026{\natexlab{a}}.
+
+\bibitem[Song(2026{\natexlab{b}})]{song2026second}
+Tae-Eun Song.
+\newblock When does a second model help? {C}ross-model review in {LLM} verification.
+\newblock arXiv preprint arXiv:2610.01471, 2026{\natexlab{b}}.
+
+\bibitem[Luo et~al.(2026)Luo, Qiu, Jian, Wang, and Wu]{luo2026intervention}
+Guanran Luo, Wentao Qiu, Zhongquan Jian, Meihong Wang, and Qingqiang Wu.
+\newblock Uncertainty quantification is a means, not an end: {E}valuating and enhancing intervention utility in large language models.
+\newblock arXiv preprint arXiv:2612.12373, 2026.
+
+\bibitem[Chen et~al.(2024{\natexlab{a}})Chen, Davis, Hanin, Bailis, Stoica, Zaharia, and Zou]{chen2024more}
+Lingjiao Chen, Jared~Quincy Davis, Boris Hanin, Peter Bailis, Ion Stoica, Matei Zaharia, and James Zou.
+\newblock Are more {LLM} calls all you need? {T}owards the scaling properties of compound {AI} systems.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024{\natexlab{a}}.
+
+\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and Mordatch]{du2024debate}
+Yilun Du, Shuang Li, Antonio Torralba, Joshua~B. Tenenbaum, and Igor Mordatch.
+\newblock Improving factuality and reasoning in language models through multiagent debate.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, volume 235 of \emph{Proceedings of Machine Learning Research}, pages 11733--11763, 2024.
+
+\bibitem[Choi et~al.(2025)Choi, Zhu, and Li]{choi2025debate}
+Hyeong~Kyu Choi, Xiaojin Zhu, and Sharon Li.
+\newblock Debate or vote: Which yields better decisions in multi-agent large language models?
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~38, 2025.
+
+\bibitem[Aggarwal et~al.(2023)Aggarwal, Madaan, Yang, and {Mausam}]{aggarwal2023adaptive}
+Pranjal Aggarwal, Aman Madaan, Yiming Yang, and {Mausam}.
+\newblock Let's sample step by step: Adaptive-consistency for efficient reasoning and coding with {LLM}s.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing}, pages 12375--12396, 2023.
+\newblock \doi{10.18653/v1/2023.emnlp-main.761}.
+
+\bibitem[Li et~al.(2024)Li, Yuan, Feng, Pan, Wang, Sun, Wang, and Li]{li2024escape}
+Yiwei Li, Peiwen Yuan, Shaoxiong Feng, Boyuan Pan, Xinglin Wang, Bin Sun, Heda Wang, and Kan Li.
+\newblock Escape sky-high cost: Early-stopping self-consistency for multi-step reasoning.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Yue et~al.(2024)Yue, Zhao, Zhang, Du, and Yao]{yue2024cascades}
+Murong Yue, Jie Zhao, Min Zhang, Liang Du, and Ziyu Yao.
+\newblock Large language model cascades with mixture of thought representations for cost-efficient reasoning.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Chen et~al.(2024{\natexlab{b}})Chen, Zaharia, and Zou]{chen2024frugalgpt}
+Lingjiao Chen, Matei Zaharia, and James Zou.
+\newblock {FrugalGPT}: How to use large language models while reducing cost and improving performance.
+\newblock \emph{Transactions on Machine Learning Research}, 2024{\natexlab{b}}.
+
+\bibitem[Aggarwal et~al.(2024)Aggarwal, Madaan, Anand, Potharaju, Mishra, Zhou, Gupta, Rajagopal, Kappaganthu, Yang, Upadhyay, Faruqui, and {Mausam}]{aggarwal2024automix}
+Pranjal Aggarwal, Aman Madaan, Ankit Anand, Srividya~Pranavi Potharaju, Swaroop Mishra, Pei Zhou, Aditya Gupta, Dheeraj Rajagopal, Karthik Kappaganthu, Yiming Yang, Shyam Upadhyay, Manaal Faruqui, and {Mausam}.
+\newblock {AutoMix}: Automatically mixing language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+
+\bibitem[Kiyani et~al.(2026)Kiyani, Noorani, Pappas, and Hassani]{kiyani2026cheap}
+Shayan Kiyani, Sima Noorani, George~J. Pappas, and Hamed Hassani.
+\newblock When to trust the cheap check: Weak and strong verification for reasoning.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine Learning}, volume 306 of \emph{Proceedings of Machine Learning Research}, pages 59388--59414, 2026.
+
+\bibitem[Gupta et~al.(2026)Gupta, Slivinski, Patodia, and Saldivar]{gupta2026proof}
+Abhinav Gupta, Ben Slivinski, Yashica Patodia, and Michael Saldivar.
+\newblock When is proof-step verification worth its cost? {O}perating requirements of certify-or-decline verification for open-weight mathematical reasoning.
+\newblock arXiv preprint arXiv:2611.14794, 2026.
+\newblock Accepted at the 6th Workshop on Mathematical Reasoning and {AI} at {NeurIPS} 2026.
+
+\bibitem[Huang(2026)]{huang2026retry}
+Wei-Jung Huang.
+\newblock The retry tax: Why static same-task retries can cost more per completion.
+\newblock arXiv preprint arXiv:2611.29133, 2026.
+
+\bibitem[Paul et~al.(2026)Paul, Sarkar, Anand, and Cheng]{paul2026second}
+Parag Paul, Saurabh Sarkar, Avinash Anand, and Eugene Cheng.
+\newblock Choosing the second check: Provenance-guided verification for {AI} agents.
+\newblock arXiv preprint arXiv:2612.13974, 2026.
+
+\bibitem[Feng et~al.(2024)Feng, Shi, Wang, Ding, Balachandran, and Tsvetkov]{feng2024abstain}
+Shangbin Feng, Weijia Shi, Yike Wang, Wenxuan Ding, Vidhisha Balachandran, and Yulia Tsvetkov.
+\newblock Don't hallucinate, abstain: Identifying {LLM} knowledge gaps via multi-{LLM} collaboration.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 14664--14690, 2024.
+\newblock \doi{10.18653/v1/2024.acl-long.786}.
+
+\bibitem[Angelopoulos et~al.(2024)Angelopoulos, Bates, Fisch, Lei, and Schuster]{angelopoulos2024risk}
+Anastasios Angelopoulos, Stephen Bates, Adam Fisch, Lihua Lei, and Tal Schuster.
+\newblock Conformal risk control.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Yadkori et~al.(2024)Yadkori, Kuzborskij, Stutz, Gy{\"o}rgy, Fisch, Doucet, Beloshapka, Weng, Yang, Szepesv{\'a}ri, Cemgil, and Tomasev]{yadkori2024abstention}
+Yasin~Abbasi Yadkori, Ilja Kuzborskij, David Stutz, Andr{\'a}s Gy{\"o}rgy, Adam Fisch, Arnaud Doucet, Iuliya Beloshapka, Wei-Hung Weng, Yao-Yuan Yang, Csaba Szepesv{\'a}ri, Ali~Taylan Cemgil, and Nenad Tomasev.
+\newblock Mitigating {LLM} hallucinations via conformal abstention.
+\newblock arXiv preprint arXiv:2405.01563, 2024.
+
+\bibitem[Chen and Li(2026)]{chen2026abstention}
+Qianyi Chen and Bo~Li.
+\newblock Decoupling solving from abstention: Single-rollout conformal risk control for hard-budget {LLM} reasoning.
+\newblock arXiv preprint arXiv:2611.31065, 2026.
+
+\bibitem[Advani(2026)]{advani2026confident}
+Laksh Advani.
+\newblock From confident closing to silent failure: Characterizing false success in {LLM} agents.
+\newblock arXiv preprint arXiv:2606.09863, 2026.
+\newblock Accepted at the {ICML} 2026 Workshop on Failure Modes in Agentic {AI} ({FAGEN}).
+
+\bibitem[Oban(2026)]{oban2026agreement}
+Volkan Oban.
+\newblock When agent agreement is not task success: Jointly verifiable completion, information partitioning and irreversible decisions in language-model agent workflows.
+\newblock Preprints.org, version 1, 2026.
+\newblock URL \url{https://doi.org/10.20944/preprints202612.0172.v1}.
+
+\bibitem[Zhang et~al.(2026{\natexlab{b}})Zhang, Zhu, Lin, Cardie, Ding, and Zhou]{zhang2026verification}
+Zhengxin Zhang, Erkang Zhu, Yin Lin, Claire Cardie, Bolin Ding, and Jingren Zhou.
+\newblock Rethinking verification in agent harnesses.
+\newblock arXiv preprint arXiv:2610.34577, 2026{\natexlab{b}}.
+
+\bibitem[Pan et~al.(2026)Pan, Yang, Arabzadeh, Chiang, Stoica, and Zaharia]{pan2026harnesstax}
+Melissa~Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, and Matei Zaharia.
+\newblock {HarnessTax}: How much does the harness matter for coding agents?
+\newblock arXiv preprint arXiv:2612.05657, 2026.
+
+\bibitem[Wang et~al.(2026)Wang, Zhu, Hu, Yuan, Chen, Senthil, Hajishirzi, Tsvetkov, Smith, Dasigi, and Xiao]{wang2026rethinking}
+Yike Wang, Huaisheng Zhu, Zhengyu Hu, Yige Yuan, Zhengyu Chen, Shakti Senthil, Hannaneh Hajishirzi, Yulia Tsvetkov, Noah~A. Smith, Pradeep Dasigi, and Teng Xiao.
+\newblock Rethinking the evaluation of harness evolution for agents.
+\newblock arXiv preprint arXiv:2607.12227, 2026.
+
+\bibitem[Suzgun et~al.(2023)Suzgun, Scales, Sch{\"a}rli, Gehrmann, Tay, Chung, Chowdhery, Le, Chi, Zhou, and Wei]{suzgun2023challenging}
+Mirac Suzgun, Nathan Scales, Nathanael Sch{\"a}rli, Sebastian Gehrmann, Yi~Tay, Hyung~Won Chung, Aakanksha Chowdhery, Quoc~V. Le, Ed~H. Chi, Denny Zhou, and Jason Wei.
+\newblock Challenging {BIG-Bench} tasks and whether chain-of-thought can solve them.
+\newblock In \emph{Findings of the Association for Computational Linguistics: {ACL} 2023}, pages 13003--13051, 2023.
+\newblock \doi{10.18653/v1/2023.findings-acl.824}.
+
+\bibitem[{arXiv}(2026)]{arxivsourcehelp}
+{arXiv}.
+\newblock Ancillary files.
+\newblock {arXiv} documentation, 2026.
+\newblock URL \url{https://info.arxiv.org/help/ancillary_files.html}.
+\newblock Accessed 17 December 2026.
+
+\bibitem[Wang et~al.(2025)Wang, Li, Song, Xu, Tang, Zhuge, Pan, Song, Li, Singh, Tran, Li, Ma, Zheng, Qian, Shao, Muennighoff, Zhang, Hui, Lin, Brennan, Peng, Ji, and Neubig]{wang2025openhands}
+Xingyao Wang, Boxuan Li, Yufan Song, Frank~F. Xu, Xiangru Tang, Mingchen Zhuge, Jiayi Pan, Yueqi Song, Bowen Li, Jaskirat Singh, Hoang~H. Tran, Fuqiang Li, Ren Ma, Mingzhang Zheng, Bill Qian, Yanjun Shao, Niklas Muennighoff, Yizhe Zhang, Binyuan Hui, Junyang Lin, Robert Brennan, Hao Peng, Heng Ji, and Graham Neubig.
+\newblock {OpenHands}: An open platform for {AI} software developers as generalist agents.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and Press]{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao, Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software engineering.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+
+\bibitem[Wu et~al.(2024)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang, Liu, Awadallah, White, Burger, and Wang]{wu2023autogen}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Beibin Li, Erkang Zhu, Li~Jiang, Xiaoyun Zhang, Shaokun Zhang, Jiale Liu, Ahmed~Hassan Awadallah, Ryen~W. White, Doug Burger, and Chi Wang.
+\newblock {AutoGen}: Enabling next-gen {LLM} applications via multi-agent conversations.
+\newblock In \emph{Conference on Language Modeling}, 2024.
+
+\bibitem[Rebedea et~al.(2023)Rebedea, Dinu, Sreedhar, Parisien, and Cohen]{rebedea2023nemo}
+Traian Rebedea, Razvan Dinu, Makesh~Narsimhan Sreedhar, Christopher Parisien, and Jonathan Cohen.
+\newblock {NeMo Guardrails}: A toolkit for controllable and safe {LLM} applications with programmable rails.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing: System Demonstrations}, pages 431--445, 2023.
+\newblock \doi{10.18653/v1/2023.emnlp-demo.40}.
+
+\bibitem[Khattab et~al.(2024)Khattab, Singhvi, Maheshwari, Zhang, Santhanam, A, Haq, Sharma, Joshi, Moazam, Miller, Zaharia, and Potts]{khattab2023dspy}
+Omar Khattab, Arnav Singhvi, Paridhi Maheshwari, Zhiyuan Zhang, Keshav Santhanam, Sri~Vardhamanan A, Saiful Haq, Ashutosh Sharma, Thomas Joshi, Hanna Moazam, Heather Miller, Matei Zaharia, and Christopher Potts.
+\newblock {DSPy}: Compiling declarative language model calls into state-of-the-art pipelines.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock Preprint arXiv:2310.03714 appeared as {DSPy}: Compiling Declarative Language Model Calls into Self-Improving Pipelines.
+
+\bibitem[Hu et~al.(2025)Hu, Lu, and Clune]{hu2024adas}
+Shengran Hu, Cong Lu, and Jeff Clune.
+\newblock Automated design of agentic systems.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Xu et~al.(2026)Xu, Chen, CuiZhu, Mishra, Ming, Yu, Han, Lee, and Pfister]{xu2026harness}
+Ruiyao Xu, Yanfei Chen, Zhongying CuiZhu, Bhavana~Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee, and Tomas Pfister.
+\newblock Harness$^2$: Recursive agent harnessing for an open world.
+\newblock arXiv preprint arXiv:2610.14224, 2026.
+
+\bibitem[{OpenHands SDK contributors}(2026)]{openhands2026goal}
+{OpenHands SDK contributors}.
+\newblock Goal controller: completion, caps and interruption.
+\newblock Source snapshot inspected 10 December 2026, commit 1ba39e1, 2026.
+\newblock URL \url{https://github.com/OpenHands/software-agent-sdk/blob/1ba39e1aff61e5726e83992eef6458eeb60c9e73/openhands-sdk/openhands/sdk/conversation/goal/controller.py}.
+
+\bibitem[{Strands Agents contributors}(2026)]{strands2026goalloop}
+{Strands Agents contributors}.
+\newblock {GoalLoop} plugin documentation.
+\newblock Source snapshot inspected 10 December 2026, commit fb2cab3, 2026.
+\newblock URL \url{https://github.com/strands-agents/harness-sdk/blob/fb2cab36a028e04f26fb37beb35fea3a94129f55/site/src/content/docs/user-guide/sdk/plugins/goal-loop.mdx}.
+
+\bibitem[{Inspect AI contributors}(2026)]{inspect2026cascade}
+{Inspect AI contributors}.
+\newblock Cascade scoring implementation.
+\newblock Source snapshot inspected 10 December 2026, commit 3a53272, 2026.
+\newblock URL \url{https://github.com/UKGovernmentBEIS/inspect_ai/blob/3a532726956c68ad3099dffba0722092b87a6bca/src/inspect_ai/scorer/_cascade.py}.
+
+\bibitem[{DSPy contributors}(2026)]{dspy2026bestofn}
+{DSPy contributors}.
+\newblock {BestOfN} implementation.
+\newblock Source snapshot inspected 10 December 2026, commit 4b5fe7c, 2026.
+\newblock URL \url{https://github.com/stanfordnlp/dspy/blob/4b5fe7c313e503739e4375b325ffbf0d2d55ea67/dspy/predict/best_of_n.py}.
+
+\end{thebibliography}

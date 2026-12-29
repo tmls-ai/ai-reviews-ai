@@ -1,0 +1,309 @@
+Point estimates and 95% intervals. Risk gaps subtract blind from review.
+
+Candidate checks, pooled counts and geometric mean positive LRs
+Same blind      correct 354  wrong 29  coverage  59.10%  LR+ 5.9317
+Same review     correct 398  wrong 57  coverage  70.22%  LR+ 3.4414
+Other blind     correct 313  wrong 22  coverage  51.70%  LR+ 7.0797
+Other review    correct 400  wrong 41  coverage  68.06%  LR+ 4.8373
+Same-model checks, acceptance by candidate correctness (pooled)
+Same blind      correct 81.755%  incorrect 13.488%
+Same review     correct 91.917%  incorrect 26.512%
+both            candidates 345  wrong  13
+blind only      candidates  38  wrong  16
+review only     candidates 110  wrong  44
+neither         candidates 155  wrong 142
+
+Prespecified decision and accuracy gain (fraction)
+Blind / review LR+ ratio (decision interval)          1.58829   [   1.20928,    2.34962]
+Disagreements 265, adjudication correct 207, tie-break correct 145
+Adjudication minus tie-break, mean over models        0.23183   [   0.16865,    0.29400]
+
+Task size, finite-cell widening sqrt(12/11)
+Size 1, blind / review LR+                            0.78770   [   0.41750,    1.56935]
+Size 2, blind / review LR+                            0.97642   [   0.60810,    1.71538]
+Size 3, blind / review LR+                            1.95070   [   1.32546,    3.85627]
+Retrospective equal-size geometric mean               1.14480   [   0.86336,    1.68646]
+
+Blind-solve assignment and higher-effort sensitivity
+Haiku   S1 errors 68/216  all blind errors 300/1080
+Sonnet  S1 errors 81/216  all blind errors 374/1080
+Opus    S1 errors 66/216  all blind errors 178/648
+Mean under same-model slot averaging: 28.00 wrong in 380.50 accepts
+All eligible blind checker slots (S1 fixed)           1.66070   [   1.33602,    2.04816]
+Haiku at higher effort, 7 errors, below the minimum of 30
+Sonnet higher-effort coverage: blind 76.85%, review 84.72%
+Sonnet at higher effort, same blind / review LR+      1.04925   [   0.47486,    2.71931]
+
+Retrospective diagnostics, ordinary paired task percentiles
+Geometric means of ratios and arithmetic means of J across models.
+Same blind  LR+                                       5.93170   [   4.46687,    9.24062]
+Same blind  LR-                                       0.21225   [   0.17100,    0.25168]
+Same blind  DOR                                      27.94661   [  19.15105,   48.77433]
+Same blind  J                                         0.67546   [   0.61861,    0.73114]
+Same review  LR+                                      3.44135   [   2.87095,    4.38359]
+Same review  LR-                                      0.11445   [   0.07959,    0.14732]
+Same review  DOR                                     30.06785   [  20.85795,   49.39775]
+Same review  J                                        0.64592   [   0.58583,    0.70429]
+Other blind  LR+                                      7.07965   [   5.39349,   11.96425]
+Other blind  LR-                                      0.30849   [   0.26462,    0.35006]
+Other blind  DOR                                     22.94944   [  16.27410,   41.87713]
+Other blind  J                                        0.61633   [   0.56771,    0.66495]
+Other review  LR+                                     4.83729   [   3.91580,    6.63823]
+Other review  LR-                                     0.08961   [   0.05663,    0.11840]
+Other review  DOR                                    53.98367   [  36.47943,   99.44309]
+Other review  J                                       0.72941   [   0.67821,    0.77960]
+Same answer only  LR+                                 5.04682   [   4.02373,    7.08545]
+Same answer only  LR-                                 0.13762   [   0.10283,    0.16871]
+Same answer only  DOR                                36.67190   [  25.76868,   60.63021]
+Same answer only  J                                   0.70891   [   0.65527,    0.75998]
+Blind / review for each ratio, blind minus review for Youden J
+Same  LR+                                             1.72366   [   1.22468,    2.71759]
+Same  LR-                                             1.85449   [   1.34516,    2.69158]
+Same  DOR                                             0.92945   [   0.52000,    1.71931]
+Same  J                                               0.02954   [  -0.04634,    0.10686]
+Other  LR+                                            1.46356   [   1.09117,    2.26475]
+Other  LR-                                            3.44271   [   2.54116,    5.49028]
+Other  DOR                                            0.42512   [   0.23806,    0.73918]
+Other  J                                             -0.11308   [  -0.17104,   -0.05315]
+Mean (unwidened)  LR+                                 1.58829   [   1.24743,    2.25671]
+Mean (unwidened)  LR-                                 2.52675   [   2.02559,    3.45295]
+Mean (unwidened)  DOR                                 0.62859   [   0.41062,    0.98651]
+Mean (unwidened)  J                                  -0.04177   [  -0.09211,    0.01109]
+Blind / answer only LR+                               1.17533   [   0.81581,    1.79340]
+Answer only / review LR+                              1.46652   [   1.09040,    2.06954]
+Second LR+ ratio / first                              1.24775   [   0.71041,    2.32455]
+Blind: 29 wrong accepts on 25 distinct tasks
+Review: 57 wrong accepts on 46 distinct tasks
+
+Retrospective LR+ summaries pooling candidate models within checker type
+Unstratified, raw counts                              1.59669   [   1.25372,    2.13137]
+Mantel-Haenszel by size                               1.38244   [   1.07180,    1.84208]
+Mantel-Haenszel by family and size                    1.18926   [   0.87333,    1.56408]
+Family and size: 15.88% of ratios at or below 1
+Inverse-variance weights by size                      1.34031   [   1.06812,    1.72617]
+Equal sizes 2 and 3                                   1.38857   [   1.07543,    1.91077]
+
+Retrospective size splits, equal log weights for all six model pairs
+Omit size 1, blind / review LR+                       1.51576   [   1.15792,    2.29870]
+Size 1 LR+ ratio / rest                               0.51968   [   0.25327,    1.06160]
+Size 1 minus rest, same-model risk gap (pt)          -8.88164   [ -14.21614,   -3.53629]
+Omit size 2, blind / review LR+                       2.10551   [   1.54450,    3.70987]
+Size 2 LR+ ratio / rest                               0.46374   [   0.22174,    0.83454]
+Size 2 minus rest, same-model risk gap (pt)          -3.81539   [ -11.01483,    3.38988]
+Omit size 3, blind / review LR+                       1.02713   [   0.69458,    1.57351]
+Size 3 LR+ ratio / rest                               1.89917   [   1.08689,    4.08111]
+Size 3 minus rest, same-model risk gap (pt)          13.46466   [   5.00938,   22.15127]
+LR+ ratio multiplier per size step                    1.57367   [   1.08441,    2.43666]
+Equal sizes 2 and 3, six pairs                        1.38011   [   1.03768,    2.09070]
+
+Retrospective interval checks, positive LR ratios
+Log estimate 0.46266, bootstrap mean 0.49396
+BCa bias correction -0.15072, acceleration -0.01618
+Percentile                                    1.58829   [1.23962, 2.26745]
+Sensitivity, factor 1.15                      1.58829   [1.19438, 2.39182]
+BCa                                           1.58829   [1.18585, 2.12813]
+Basic on the log scale                        1.58829   [1.11256, 2.03503]
+Stratified jackknife, normal on log scale     1.58829   [1.18402, 2.13060]
+S2 / S3 placebo, ordinary percentile          1.05883   [0.68859, 1.69672]
+
+Review corrected 120 of 215 errors and introduced 35 errors in 433 correct answers.
+
+Unmodified same-model checks, wrong / accepted and risk gap in points
+All sizes  blind 29/383  review 57/455                4.95567   [   1.86488,    8.06959]
+Size 1  blind 3/177  review 1/180                    -1.13936   [  -3.31492,    0.58132]
+Size 2  blind 15/127  review 22/155                   2.38252   [  -3.91823,    8.84419]
+Size 3  blind 11/79  review 34/120                   14.40928   [   6.70538,   22.58360]
+
+After blind agreement, third call must also match S1
+Review, 13 errors among 345 accepts
+Third blind, 10 errors among 323 accepts
+Review coverage (%)                                  53.24074   [  49.84568,   56.63966]
+Third blind coverage (%)                             49.84568   [  46.14198,   53.70370]
+Review minus third blind coverage (points)            3.39506   [   1.23457,    5.55556]
+Review risk (%)                                       3.76812   [   1.71416,    6.14035]
+Third blind risk (%)                                  3.09598   [   1.23067,    5.32544]
+Review minus third blind risk (points)                0.67214   [  -1.05574,    2.48426]
+Review added USD per 1,000                           39.24604   [  38.07418,   40.44771]
+Third blind added USD per 1,000                      37.49730   [  36.33621,   38.71210]
+Review minus third blind added USD per 1,000          1.74874   [   1.36994,    2.09491]
+
+Post hoc simulation, fitted and observed rates of two errors
+Haiku   fitted 10.86%  observed 12.64%
+Sonnet  fitted 16.56%  observed 20.09%
+Opus    fitted 11.48%  observed 14.97%
+
+Matched coverage, expected errors and review minus blind risk (points)
+Within model
+Observed quota 383, bootstrap mean 383.30
+Uniform   blind 29.000  review 47.804                 4.90963   [   1.81014,    8.01797]
+Initial   blind 29.000  review 27.841                -0.30263   [  -2.88696,    2.50521]
+Checker   blind 29.000  review 29.018                 0.00475   [  -2.70124,    2.76536]
+Within model, family and size
+Observed quota 372, bootstrap mean 365.43
+Uniform   blind 28.218  review 34.051                 1.56788   [  -1.07844,    3.53589]
+Initial   blind 28.875  review 28.796                -0.02118   [  -2.44955,    2.34450]
+Checker   blind 28.667  review 30.831                 0.58180   [  -2.28027,    2.49815]
+
+Retrospective coverage curves. Same-model matches ranked by checker confidence.
+Quotas rounded down per model. Risk difference in points, review minus blind.
+Fraction   Accepted   Blind errors   Review errors   Difference  [pointwise 95% interval]
+     10%         37        0.00000         0.00000      0.00000  [0.00000, 0.00000]
+     20%         75        0.33333         0.00000     -0.44444  [-1.60256, 0.72162]
+     30%        113        2.34921         0.91667     -1.26773  [-4.06774, 1.27852]
+     40%        152        4.97922         1.62857     -2.20437  [-5.12499, 0.51494]
+     50%        191        7.55195         2.37880     -2.70845  [-5.51706, -0.04533]
+     60%        228       10.38571         4.39154     -2.62902  [-5.01491, 0.12177]
+     70%        267       13.14286         9.54888     -1.34606  [-4.05433, 1.25366]
+     80%        305       16.18182        13.48182     -0.88525  [-3.58706, 1.96066]
+     90%        343       18.61364        18.36364     -0.07289  [-2.54508, 2.68374]
+    100%        383       29.00000        29.01818      0.00475  [-2.70124, 2.76536]
+Quota percentages with pointwise upper endpoint below zero: 50, 51, 52, 53, 54, 55, 56, 57, 58
+Max absolute observed difference 2.83394. 95th percentile of max absolute centered difference 3.69375.
+Unmatched minus matched risk difference at full quota: 4.95092 [2.92220, 6.91542]
+Review at full quota. Errors above cutoff, tied errors, places filled, possible errors.
+Haiku    7/130   4/10   3/10   7-10
+Sonnet   6/102   6/22  14/22   6-12
+Opus     6/119   6/18  15/18   9-12
+All     19/351  16/50  32/50  22-34
+
+Returned accuracy gains over adjudication on disagreements, mean over models (points)
+Review (172 correct pooled, gain averaged by model)  -13.15428   [ -19.01169,   -7.31901]
+Higher effort (227 correct pooled, gain averaged by model)    8.35420   [   3.04554,   13.60331]
+
+Accuracy gain over adjudication on all tasks (points)
+Higher effort on all tasks                            4.32099   [   1.69753,    6.94444]
+
+Returned accuracy (%), USD per 1,000, both including initial solve
+Haiku   one higher-effort solve  96.76%   7.20   agree or adjudicate  88.43%   8.07
+Sonnet  one higher-effort solve  83.33%  35.69   agree or adjudicate  84.72%  64.49
+Opus    one higher-effort solve  92.59%  76.33   agree or adjudicate  86.57% 114.93
+All     one higher-effort solve  90.90%  39.74   agree or adjudicate  86.57%  62.50
+USD saved per 1,000 by one higher-effort solve       22.75507   [  20.82222,   24.66478]
+
+Retrospective inference policies. Mean output tokens (including reasoning).
+         S1       Higher     Adjudication policy    Wrong/matched  Correct higher/policy
+Haiku   5745.86   13969.90         14979.28           8/133          209/191
+Sonnet  1979.91    3169.19          5276.81          13/116          180/183
+Opus    1874.18    3383.92          4542.64           8/134          200/187
+All     3199.98    6841.00          8266.24          29/383          589/561
+One higher-effort solve versus two low-effort solves with adjudication on disagreement
+Haiku   accuracy gain (points) 8.33333 [4.16667, 12.96296]   USD saved per 1,000 0.87268 [0.33648, 1.42677]
+Sonnet  accuracy gain (points) -1.38889 [-6.48148, 3.70370]   USD saved per 1,000 28.79857 [26.09419, 31.51154]
+Opus    accuracy gain (points) 6.01852 [1.38889, 10.64815]   USD saved per 1,000 38.59397 [34.10365, 42.95960]
+Higher effort, Haiku minus Opus (accuracy points) 4.16667 [0.00000, 8.33333]
+
+Candidate assignment. Correct per slot out of 216 and retrospective Cochran Q.
+Haiku   [148, 161, 161, 162, 148]  Q(4)=6.54434  p=0.16202   S1 started first 47
+Sonnet  [135, 137, 144, 145, 145]  Q(4)=2.95541  p=0.56531   S1 started first 43
+Opus    [150, 161, 159]            Q(2)=2.54321  p=0.28038   S1 started first 73
+S1 started first among blind solves 163 of 648
+S1 minus other slots, accuracy (points) -4.28241 [-7.21451, -1.42747] sign-flip p=0.00900
+S1 minus other slots, output_delta -70.20062 [-164.93409, 27.52061]
+S1 minus other slots, thinking_delta -63.24498 [-158.69844, 33.99853]
+S1 minus other slots, wall_ms_delta -314.01620 [-727.64444, 104.49911]
+Sonnet reviews on errors: development 21/48, evaluation 20/81, two-sided Fisher p=0.03168
+Blind agreement: 29 wrong matches on 25 tasks
+Review: 57 wrong matches on 46 tasks
+
+Held-out families. Risks in percent, observed minus predicted in points.
+10,000 paired resamples of 12 tasks per family-size stratum, ordinary 95% percentile intervals.
+PCG64(20261210), multinomial weights in draw/family (CSV)/size/ordinal order.
+Check       Family      Wrong/accepted  Observed  Predicted     Gap       95% interval
+blind       assignment    5/67          7.46269     6.02516     1.43753  [ -4.74861,   8.61120]
+blind       count         3/55          5.45455    10.94713    -5.49258  [-11.88715,   1.05716]
+blind       paths         3/54          5.55556    10.56636    -5.01080  [-12.20132,   2.46906]
+blind       routing      10/85         11.76471     3.73975     8.02495  [  2.11699,  14.21792]
+blind       schedule      2/70          2.85714     5.44392    -2.58678  [ -6.62342,   1.53902]
+blind       selection     6/52         11.53846    13.39698    -1.85852  [-10.38688,   6.72027]
+blind       All          29/383         7.57180     7.75968
+Mean absolute gap 4.06853 [2.35560, 7.40394], maximum 8.02495 points.
+answer-only assignment    7/79          8.86076     6.72278     2.13798  [ -2.86818,   7.05939]
+answer-only count         4/59          6.77966    12.57528    -5.79562  [-11.82826,   0.17980]
+answer-only paths         3/56          5.35714    12.26739    -6.91025  [-12.89377,  -0.95841]
+answer-only routing       9/89         10.11236     4.72163     5.39073  [ -0.57522,  11.45753]
+answer-only schedule      2/72          2.77778     6.26782    -3.49004  [ -7.28409,   0.30853]
+answer-only selection    12/67         17.91045    13.79012     4.12033  [ -3.47684,  11.59498]
+answer-only All          37/422         8.76777     8.89920
+Mean absolute gap 4.64082 [2.53767, 7.30777], maximum 6.91025 points.
+review      assignment   11/89         12.35955     9.63261     2.72694  [ -1.50763,   6.89557]
+review      count         3/55          5.45455    17.55975   -12.10521  [-19.23307,  -5.21212]
+review      paths         7/66         10.60606    16.88173    -6.27567  [-13.33934,   1.12748]
+review      routing      11/95         11.57895     7.11672     4.46223  [ -0.66058,   9.75510]
+review      schedule      4/71          5.63380     8.60867    -2.97487  [ -8.55389,   2.08442]
+review      selection    21/79         26.58228    17.86037     8.72191  [  1.62936,  15.60759]
+review      All          57/455        12.52747    12.38584
+Mean absolute gap 6.21114 [3.79019, 8.90904], maximum 12.10521 points.
+
+Run halves and omitted families. LR+ ratio, log contrasts, AUROCs and differences in points.
+First half, LR+ ratio                                 1.50948   [   1.10123,    2.44277]
+First half, model                                     0.30599   [  -0.05884,    0.78259]
+First half, interaction                              -0.05922   [  -0.75388,    0.72687]
+First half, H1 Haiku                                  0.80225   [   0.71509,    0.88373]
+First half, H1 Sonnet                                 0.68587   [   0.59065,    0.77944]
+First half, H1 Opus                                   0.72192   [   0.63351,    0.80602]
+First half, H2                                       12.47014   [   2.87012,   21.75043]
+First half, H3b                                      -5.18272   [ -12.57420,    2.04807]
+First half, H5                                       25.63734   [  16.40858,   34.89972]
+Second half, LR+ ratio                                1.59662   [   1.06932,    3.00403]
+Second half, model                                    0.18863   [  -0.22534,    0.68886]
+Second half, interaction                             -0.32012   [  -1.20586,    0.39777]
+Second half, H1 Haiku                                 0.68685   [   0.58492,    0.78353]
+Second half, H1 Sonnet                                0.75000   [   0.66036,    0.83601]
+Second half, H1 Opus                                  0.84290   [   0.77306,    0.90581]
+Second half, H2                                      14.45954   [   3.76742,   25.56348]
+Second half, H3b                                     -1.07527   [  -8.26616,    6.08953]
+Second half, H5                                      20.68811   [  12.10402,   29.24250]
+Omit assignment, LR+ ratio                            1.52364   [   1.17103,    2.27884]
+Omit assignment, model                                0.24412   [  -0.07771,    0.64163]
+Omit assignment, interaction                         -0.31172   [  -0.91167,    0.34315]
+Omit assignment, H1 Haiku                             0.69655   [   0.61845,    0.77487]
+Omit assignment, H1 Sonnet                            0.70656   [   0.63273,    0.77926]
+Omit assignment, H1 Opus                              0.78625   [   0.72314,    0.84558]
+Omit assignment, H2                                  12.40861   [   5.31600,   19.63653]
+Omit assignment, H3b                                 -2.46939   [  -7.95945,    2.72599]
+Omit assignment, H5                                  22.53797   [  15.75722,   29.35268]
+Omit count, LR+ ratio                                 1.67963   [   1.30217,    2.45126]
+Omit count, model                                     0.27792   [   0.01157,    0.61610]
+Omit count, interaction                              -0.13463   [  -0.63840,    0.40903]
+Omit count, H1 Haiku                                  0.76678   [   0.70032,    0.83276]
+Omit count, H1 Sonnet                                 0.74256   [   0.67411,    0.80783]
+Omit count, H1 Opus                                   0.81684   [   0.75725,    0.87268]
+Omit count, H2                                       16.79399   [   8.72878,   25.03354]
+Omit count, H3b                                      -3.98099   [  -9.73586,    1.65558]
+Omit count, H5                                       24.25243   [  17.68030,   30.94567]
+Omit paths, LR+ ratio                                 1.62340   [   1.25096,    2.41161]
+Omit paths, model                                     0.22689   [  -0.03734,    0.56000]
+Omit paths, interaction                              -0.10586   [  -0.59676,    0.42410]
+Omit paths, H1 Haiku                                  0.74095   [   0.66987,    0.81127]
+Omit paths, H1 Sonnet                                 0.71229   [   0.64156,    0.77858]
+Omit paths, H1 Opus                                   0.77239   [   0.70819,    0.83313]
+Omit paths, H2                                       14.11752   [   6.29177,   22.15566]
+Omit paths, H3b                                      -3.48467   [  -8.98497,    1.97786]
+Omit paths, H5                                       17.95602   [  11.25145,   24.87673]
+Omit routing, LR+ ratio                               1.66270   [   1.20346,    2.71426]
+Omit routing, model                                   0.16141   [  -0.17427,    0.53643]
+Omit routing, interaction                            -0.39196   [  -1.05379,    0.23745]
+Omit routing, H1 Haiku                                0.74755   [   0.67494,    0.81708]
+Omit routing, H1 Sonnet                               0.71127   [   0.63581,    0.78286]
+Omit routing, H1 Opus                                 0.77273   [   0.70773,    0.83308]
+Omit routing, H2                                     14.30223   [   7.14986,   21.71624]
+Omit routing, H3b                                    -1.14847   [  -6.05152,    3.69630]
+Omit routing, H5                                     23.33657   [  16.64727,   30.13268]
+Omit schedule, LR+ ratio                              1.50894   [   1.16104,    2.18117]
+Omit schedule, model                                  0.17364   [  -0.09400,    0.50587]
+Omit schedule, interaction                           -0.16582   [  -0.67029,    0.37418]
+Omit schedule, H1 Haiku                               0.75823   [   0.68923,    0.82239]
+Omit schedule, H1 Sonnet                              0.71914   [   0.64824,    0.78446]
+Omit schedule, H1 Opus                                0.78187   [   0.71602,    0.84238]
+Omit schedule, H2                                    14.12132   [   6.77312,   21.32295]
+Omit schedule, H3b                                   -2.65006   [  -8.03265,    2.70791]
+Omit schedule, H5                                    27.99027   [  21.46499,   34.70307]
+Omit selection, LR+ ratio                             1.54813   [   1.09547,    2.50666]
+Omit selection, model                                 0.50106   [   0.22348,    0.93305]
+Omit selection, interaction                           0.21477   [  -0.33800,    0.88978]
+Omit selection, H1 Haiku                              0.76104   [   0.68791,    0.83172]
+Omit selection, H1 Sonnet                             0.71043   [   0.64150,    0.77564]
+Omit selection, H1 Opus                               0.75371   [   0.68145,    0.81809]
+Omit selection, H2                                    8.03419   [   0.55137,   15.57361]
+Omit selection, H3b                                  -6.34615   [ -12.10319,   -0.82227]
+Omit selection, H5                                   22.51707   [  15.05786,   29.79938]

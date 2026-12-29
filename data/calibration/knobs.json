@@ -1,0 +1,74 @@
+{
+ "assignment": {
+  "1": {
+   "workers": 5
+  },
+  "2": {
+   "workers": 8
+  },
+  "3": {
+   "workers": 10
+  }
+ },
+ "count": {
+  "1": {
+   "items": 11
+  },
+  "2": {
+   "items": 13
+  },
+  "3": {
+   "items": 15
+  }
+ },
+ "paths": {
+  "1": {
+   "places": 9
+  },
+  "2": {
+   "places": 11
+  },
+  "3": {
+   "places": 13
+  }
+ },
+ "routing": {
+  "1": {
+   "places": 10,
+   "toll_cap": 1
+  },
+  "2": {
+   "places": 18,
+   "toll_cap": 2
+  },
+  "3": {
+   "places": 26,
+   "toll_cap": 3
+  }
+ },
+ "schedule": {
+  "1": {
+   "crew": 3,
+   "jobs": 12
+  },
+  "2": {
+   "crew": 3,
+   "jobs": 22
+  },
+  "3": {
+   "crew": 4,
+   "jobs": 34
+  }
+ },
+ "selection": {
+  "1": {
+   "items": 12
+  },
+  "2": {
+   "items": 20
+  },
+  "3": {
+   "items": 28
+  }
+ }
+}

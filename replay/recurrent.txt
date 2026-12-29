@@ -1,0 +1,19 @@
+Check order s2_match r1_match other_blind_match other_review_match
+Occurrences across blind calls 112
+Initial answers with the selected value 25
+Accepted among those answers [15 17  9 14]
+Original
+  accepted [383 455 335 441] wrong [29 57 22 41]
+  blind-to-review LR+ ratio 1.58829
+Omit all 20 tasks
+  accepted [359 415 318 405] wrong [14 37 12 25]
+  blind-to-review LR+ ratio 2.26047
+  minimum and maximum over all subsets 1.48788 2.46720
+Also credit all 20 values
+  accepted [383 455 335 441] wrong [14 40 13 27]
+  blind-to-review LR+ ratio 2.18198
+  minimum and maximum over all subsets 1.48155 2.35503
+  Minimizing additional-credit subset, one-based task rows 24 91 100 123 124
+  Credited 7 candidates in 5 tasks.
+  Nominal 95% interval, factor 1.10. Subset selection uncertainty excluded.
+  Fixed-subset LR+ ratio                              1.48155   [   1.12405,    2.20735]

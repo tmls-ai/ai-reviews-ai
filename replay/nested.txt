@@ -1,0 +1,10 @@
+Nested bootstrap: 10000 outer draws, 2000 inner draws each
+Target, factor, covered %, interval below %, interval above %, MC SE (points)
+Empirical positive LR ratio (1.63876), 1.00000, 92.720, 2.020, 5.260, 0.260
+Empirical positive LR ratio (1.63876), 1.04447, 93.760, 1.650, 4.590, 0.242
+Empirical positive LR ratio (1.63876), 1.10000, 94.830, 1.320, 3.850, 0.221
+Empirical positive LR ratio (1.63876), 1.15000, 95.650, 1.040, 3.310, 0.204
+Observed corrected statistic (1.58829), 1.00000, 91.370, 1.250, 7.380, 0.281
+Observed corrected statistic (1.58829), 1.04447, 92.400, 0.990, 6.610, 0.265
+Observed corrected statistic (1.58829), 1.10000, 93.670, 0.710, 5.620, 0.244
+Observed corrected statistic (1.58829), 1.15000, 94.630, 0.540, 4.830, 0.225
