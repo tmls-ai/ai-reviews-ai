@@ -43,8 +43,8 @@ P19, which costs **8** and then **7**. Which way is cheaper?
 <br>
 
 Through P19, for 15. This is the end of a longer route on a map of 26 places. Haiku and
-Sonnet solved that map five times each and took the direct road **all ten times**. Opus
-found the cheaper way three times out of three.
+Sonnet solved that map five times each and gave the direct-road total **all ten times**.
+Opus gave the cheaper one three times out of three.
 
 <img src="media/route.png" width="680" alt="The direct road from P17 to P20 costs 21 and gives a total of 159, returned by 10 of 13 solves. Going through P19 costs 8 plus 7 and gives 153, returned by 3 of 13.">
 
