@@ -151,8 +151,8 @@ stream. Unless otherwise labeled, retrospective intervals use the ordinary
 
 This supplement supports outcome-level replay. It contains no task text,
 answers or keys. Raw confidence values, prompts and execution logs are also
-excluded. Independent checks of scoring, recurrence selection, timing and
-prices require the underlying records. Development inputs are documented
+excluded. The tasks, keys and per-attempt table for independent checks are at
+https://github.com/gjija/ai-reviews-ai. Development inputs are documented
 constants in `policy.py` and `recalibrate.py`. The calibration that determined
 the 1.10 factor before evaluation used a different simulator, which is
 not included.

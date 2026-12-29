@@ -389,7 +389,7 @@ If a harness can defer a case, the cost of an incorrect acceptance relative to d
 When a harness must return an answer, adjudication improved on the prespecified tie-break after disagreement. A retrospective comparison favored one higher-effort solve on both accuracy and cost in two of three models. For that decision, the relevant comparison is the cost and accuracy of the answer eventually returned.
 \section*{Data and code availability}
 \pdfbookmark[1]{Data and code availability}{data}
-The accompanying source archive contains the outcome-level replay in the \texttt{anc} directory. For an arXiv copy, the source download is under \emph{Other Formats} on the paper's abstract page \citep{arxivsourcehelp}. After extracting the source, change into \texttt{anc} and run \texttt{python replay.py} with NumPy installed. The package includes reference outputs, file checksums and separate scripts for recurrence and calibration. Appendices~\ref{app:departures} and~\ref{app:reproduce} describe verification and its limits.
+The tasks, answer keys, all 7,617 attempts and the code that generated the tasks are at \url{https://github.com/gjija/ai-reviews-ai}. The code is under the MIT License and the data are under CC BY 4.0. The accompanying source archive contains the outcome-level replay in the \texttt{anc} directory. For an arXiv copy, the source download is under \emph{Other Formats} on the paper's abstract page \citep{arxivsourcehelp}. After extracting the source, change into \texttt{anc} and run \texttt{python replay.py} with NumPy installed. The package includes reference outputs, file checksums and separate scripts for recurrence and calibration. Appendices~\ref{app:departures} and~\ref{app:reproduce} describe verification and its limits.
 
 \section*{Ethics and use of language models}
 \pdfbookmark[1]{Ethics and use of language models}{llm}
@@ -629,7 +629,7 @@ Execution & Eight interrupted attempts were reissued. Five Sonnet calls on four 
 \addlinespace
 Assessment & The protocol assigned the reading of twenty recurrent errors to the author. The author delegated it to a language-model agent, which judged no task ambiguous. & The author did not assess the cases independently. All primary counts retain the original keys. We quantified sensitivity to alternative scoring below.\\
 \addlinespace
-Data access & We withheld the planned per-attempt files until the release scope and reuse terms are settled. The supplement provides outcome-level replay only. & Independent rescoring and verification of all client costs require the underlying records.\\
+Data access & We released the per-attempt table after the analysis and left out prose replies, timestamps and client records. The supplement provides outcome-level replay only. & Answers can be rescored from the table. Verification of all client costs requires the original records.\\
 \bottomrule
 \end{tabular*}
 \caption{\textbf{Protocol departures and their implications.} The exclusion analysis uses the smallest retained cell size, eleven, for a finite-cell factor of $\sqrt{11/10}$. It carries no separate decision.}
@@ -1144,7 +1144,7 @@ The main comparisons use the 648 rows of \texttt{anc/outcomes.csv} in family, si
 
 The primary stream uses PCG64 seeded at 20261110. We reshaped unsigned integers by stratum, draw and position and reduced them modulo cell size. For retrospective quotas and paired comparisons we sampled with replacement using seed 20261210 in the order selection, assignment, routing, scheduling, counting sets and counting paths, then increasing size. Family transfer restarted PCG64 at 20261210 and drew multinomial counts of twelve equally likely tasks per cell in replicate, CSV family and size order. Each draw refitted all six folds.
 
-Reconstruction from the original records reproduced the two outcome files byte for byte, including the tie-break on 265 disagreements. We also verified 7,617 prompt hashes, both task and key files and both solver results for all 432 wordings. Independent rescoring, confidence thresholds, full voting results and some resource and development summaries require additional records.
+Reconstruction from the original records reproduced the two outcome files byte for byte, including the tie-break on 265 disagreements. We also verified 7,617 prompt hashes, both task and key files and both solver results for all 432 wordings. Independent rescoring, confidence thresholds and full voting results require the per-attempt table in the public repository. Some resource and development summaries require additional records.
 \FloatBarrier
 \section{Source-code inventory}\label{app:inventory}
 We examined 22 open-source projects to identify code paths that terminate a run or check an answer (Table~\ref{tab:landscape}). These include OpenHands, SWE-agent, AutoGen, NeMo Guardrails, DSPy, ADAS and Harness$^2$ \citep{wang2025openhands,yang2024sweagent,wu2023autogen,rebedea2023nemo,khattab2023dspy,hu2024adas,xu2026harness}. Language-model agents recorded file and line references. A second pass confirmed 150 of 174 claims and corrected 24.
